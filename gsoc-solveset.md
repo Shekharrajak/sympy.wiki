@@ -6,3 +6,8 @@ Welcome to the sympy wiki!
 [https://eprint.iacr.org/2005/312.pdf](https://eprint.iacr.org/2005/312.pdf)
 
 [http://www.cs.berkeley.edu/~fateman/papers/solving.pdf](http://www.cs.berkeley.edu/~fateman/papers/solving.pdf)
+
+
+#### numerical way
+
+[http://www.snscourseware.org/files/CW_568a5eb167dd1/NM%20Unit%201%20Introduction.pdf]http://www.snscourseware.org/files/CW_568a5eb167dd1/NM%20Unit%201%20Introduction.pdf()
