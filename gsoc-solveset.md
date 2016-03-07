@@ -4,3 +4,5 @@ Welcome to the sympy wiki!
 [http://people.math.gatech.edu/~aleykin3/math4803spr13/BOOK/chapter1.pdf](http://people.math.gatech.edu/~aleykin3/math4803spr13/BOOK/chapter1.pdf)
 
 [https://eprint.iacr.org/2005/312.pdf](https://eprint.iacr.org/2005/312.pdf)
+
+[http://www.cs.berkeley.edu/~fateman/papers/solving.pdf](http://www.cs.berkeley.edu/~fateman/papers/solving.pdf)
