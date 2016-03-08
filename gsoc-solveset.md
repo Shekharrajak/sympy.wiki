@@ -7,7 +7,7 @@ Welcome to the sympy wiki!
 
 [http://www.cs.berkeley.edu/~fateman/papers/solving.pdf](http://www.cs.berkeley.edu/~fateman/papers/solving.pdf)
 
-
+trans eq [https://groups.google.com/forum/#!searchin/sympy/PROLOG/sympy/moSEFHop0n4/dRMJJOKVjRwJ](https://groups.google.com/forum/#!searchin/sympy/PROLOG/sympy/moSEFHop0n4/dRMJJOKVjRwJ)
 #### numerical way
 
 [http://www.snscourseware.org/files/CW_568a5eb167dd1/NM%20Unit%201%20Introduction.pdf]http://www.snscourseware.org/files/CW_568a5eb167dd1/NM%20Unit%201%20Introduction.pdf()
