@@ -16,3 +16,4 @@ trans eq [https://groups.google.com/forum/#!searchin/sympy/PROLOG/sympy/moSEFHop
 
 [http://math.stackexchange.com/questions/20717/how-to-find-solutions-of-linear-diophantine-ax-by-c](http://math.stackexchange.com/questions/20717/how-to-find-solutions-of-linear-diophantine-ax-by-c)
 https://www.artofproblemsolving.com/wiki/index.php?title=Diophantine_equation
+http://pat-rossi.com/MTH4436/homework/p35.pdf
