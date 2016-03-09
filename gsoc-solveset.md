@@ -10,8 +10,9 @@ Welcome to the sympy wiki!
 trans eq [https://groups.google.com/forum/#!searchin/sympy/PROLOG/sympy/moSEFHop0n4/dRMJJOKVjRwJ](https://groups.google.com/forum/#!searchin/sympy/PROLOG/sympy/moSEFHop0n4/dRMJJOKVjRwJ)
 #### numerical way
 
-[http://www.snscourseware.org/files/CW_568a5eb167dd1/NM%20Unit%201%20Introduction.pdf]http://www.snscourseware.org/files/CW_568a5eb167dd1/NM%20Unit%201%20Introduction.pdf()
+[http://www.snscourseware.org/files/CW_568a5eb167dd1/NM%20Unit%201%20Introduction.pdf](http://www.snscourseware.org/files/CW_568a5eb167dd1/NM%20Unit%201%20Introduction.pdf)
 
 #### diophantine
 
 [http://math.stackexchange.com/questions/20717/how-to-find-solutions-of-linear-diophantine-ax-by-c](http://math.stackexchange.com/questions/20717/how-to-find-solutions-of-linear-diophantine-ax-by-c)
+https://www.artofproblemsolving.com/wiki/index.php?title=Diophantine_equation
