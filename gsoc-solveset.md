@@ -19,7 +19,7 @@ https://www.artofproblemsolving.com/wiki/index.php?title=Diophantine_equation
 http://pat-rossi.com/MTH4436/homework/p35.pdf
 http://www.math.ucsb.edu/~agboola/teaching/2005/winter/old-115A/sol2.pdf
 http://math.utoledo.edu/~dwhite1/d_3510/assign6s.pdf
-
+http://gauss.math.luc.edu/greicius/Math201/Fall2012/Lectures/linear-diophantine.article.pdf
 system of lin diophantine eq : 
 https://www.math.uwaterloo.ca/~wgilbert/Research/GilbertPathria.pdf
 http://zimmer.csufresno.edu/~lburger/Math149_diophantine%20I.pdf
