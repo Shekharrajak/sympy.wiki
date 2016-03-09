@@ -22,3 +22,4 @@ http://math.utoledo.edu/~dwhite1/d_3510/assign6s.pdf
 
 system of lin diophantine eq : 
 https://www.math.uwaterloo.ca/~wgilbert/Research/GilbertPathria.pdf
+http://zimmer.csufresno.edu/~lburger/Math149_diophantine%20I.pdf
