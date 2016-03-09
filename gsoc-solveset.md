@@ -18,3 +18,4 @@ trans eq [https://groups.google.com/forum/#!searchin/sympy/PROLOG/sympy/moSEFHop
 https://www.artofproblemsolving.com/wiki/index.php?title=Diophantine_equation
 http://pat-rossi.com/MTH4436/homework/p35.pdf
 http://www.math.ucsb.edu/~agboola/teaching/2005/winter/old-115A/sol2.pdf
+http://math.utoledo.edu/~dwhite1/d_3510/assign6s.pdf
