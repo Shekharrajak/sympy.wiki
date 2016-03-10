@@ -26,3 +26,9 @@ system of lin diophantine eq :
 https://www.math.uwaterloo.ca/~wgilbert/Research/GilbertPathria.pdf
 http://zimmer.csufresno.edu/~lburger/Math149_diophantine%20I.pdf
 http://fs.gallup.unm.edu/SolvingDiophantineEquations.pdf page no 100
+
+
+u/v - 28/5 - 1/(5*y) not implemented : 
+https://books.google.co.in/books?id=mmYECAAAQBAJ&pg=PA42&lpg=PA42&dq=solving+diophantine+equations+complex+complicated+questions&source=bl&ots=qKrKtcqomW&sig=SUbFepqmhstwX5wIG-VernkO8SU&hl=en&sa=X&ved=0ahUKEwjVuvnum7TLAhXYCY4KHafCAu8Q6AEIQDAH#v=onepage&q=solving%20diophantine%20equations%20complex%20complicated%20questions&f=false
+
+http://www-irma.u-strasbg.fr/~bugeaud/travaux/ConfMumbaidef.pdf
