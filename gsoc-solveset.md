@@ -25,3 +25,4 @@ http://www.csbsju.edu/Documents/Math/Sunil-CC-2009-B1.pdf
 system of lin diophantine eq : 
 https://www.math.uwaterloo.ca/~wgilbert/Research/GilbertPathria.pdf
 http://zimmer.csufresno.edu/~lburger/Math149_diophantine%20I.pdf
+http://fs.gallup.unm.edu/SolvingDiophantineEquations.pdf page no 100
