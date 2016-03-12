@@ -1,0 +1,41 @@
+Title:                Completing `Solveset`. Closing [https://github.com/sympy/sympy/issues/10006 #10006], [https://github.com/sympy/sympy/issues/8711 #8711]
+
+== About Me ==
+
+=== Name and Contact Info ===
+
+Name: Shekhar Prasad Rajak
+
+University: [http://nitw.ac.in/ National Institute of Technology, Waranagal]
+
+Major: Computer Science and Engineering
+
+email: shekharstudy@ymail.com, shekharrajak@live.com
+
+IRC Handle: shekharrajak at freenode.net
+
+github username: [https://github.com/shekharrajak Shekharrajak]
+
+=== Personal Background ===
+
+Hello, I am Shekhar Prasad Rajak a third year undergraduate student at NIT Warangal, India. I am pursuing a degree in Computer Science and Engineering. I work on Kali Linux with vim as my primary text editor, when I code and sublime text editor otherwise.I have good knowledge on Python, C++, C and Java.
+
+=== Contributions to SymPy ===
+
+
+== The Project ==
+
+=== The Problem and Motivations ===
+
+
+
+
+=== Implementation Details ===
+
+
+
+
+
+== References ==
+
+... 1 [ref] rf
