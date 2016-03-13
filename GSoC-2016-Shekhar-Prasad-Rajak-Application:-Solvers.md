@@ -1,0 +1,191 @@
+# About Me
+
+## Basic Information
+**Name**: Shekhar Prasad Rajak
+
+**Email**: shekharstudy@ymail.com, shekharrajak@live.com, rshekhar@student.nitw.ac.in
+
+**University**: [National Institute of Technology, Waranagal](http://nitw.ac.in/)
+
+**Github/IRC**: [Shekharrajak](https://github.com/shekharrajak)
+
+**Website**: [http://s-hacker.info/](http://s-hacker.info/)
+
+**Timezone** :  IST (UTC +5:30)
+
+## Personal Background
+I am a 3rd year undergraduate pursuing Bachelor of Technology in **Computer Science and Engineering** at National Institute of Technology, Waranagal, India. I love Mathematics, I like the logic in it, and that if you understood what you were doing you never had to remember anything you could always work things out just using your brain.
+
+## Programming Details
+I work on Kali GNU/Linux 2.0 Operating system with vim as my primary text editor, when I code and sublime text editor otherwise. I am very much familiar with git and github. I have good knowledge on Python, C++, C, Java and have good familiarity with web technologies.
+
+I challenges in solving equations.So I am interested in sympy solver module.
+
+# Contributions to SymPy
+When I was getting difficulties in solving the equations using Python code,I came to know about Sympy through Amit's blog and joined Sympy gitter chat room in August 2015.Whenever someone discuss something in gitter chat room I tried to learn and give answer whatever I know. Slowly I understood the Sympy modules.My all the merged and unmerged contributions in chronological order:
+
+* **(Closed)** [PR #10215](https://github.com/sympy/sympy/pull/10215) : Added some Usage/examples for srepr and showed how repr different from srepr printing.
+
+* **(Merged)** [PR #10311](https://github.com/sympy/sympy/pull/10311) : Added more projects using Sympy in docs.
+
+* **(Unmerged)** [PR #10312](https://github.com/sympy/sympy/pull/10312) : PR #10215 extended Usage/examples for srepr. 
+
+* **(Unmerged)** [PR #10314](https://github.com/sympy/sympy/pull/10314) : Dot printing examples and usage.
+
+* **(Unmerged)** [PR #10319](https://github.com/sympy/sympy/pull/10319) : Addition of namespaces,namespaces_default,translation for scipy in lambdify.py
+
+* **(Unmerged)** [PR #10330](https://github.com/sympy/sympy/pull/10330) : removal of guide.rst
+
+* **(Merged)** [PR #10333](https://github.com/sympy/sympy/pull/10333) : better comment at sympy/interactive/tests/test_print_builtin_option()
+
+* **(Unmerged)** [PR #10370](https://github.com/sympy/sympy/pull/10370) : math.fabs() converts its argument to float if it can (if it can't, it throws an exception). It then takes the absolute value, and returns the result as a float.
+Fixes #9474
+
+* **(Unmerged)** [PR #10385](https://github.com/sympy/sympy/pull/10385) :Sympy treated symbols having zero= True assumption as nonnegative & nonpositive & real.But Sympydidn't know; that is 0.It was not defined anywhere in Sympy. Previously line x = Symbol('x' ,zero=True) , x was treated as symbol only, during execution and didn't took its value. tried to fix #8167
+
+* **(Closed)** [PR #10407](https://github.com/sympy/sympy/pull/10407) : In NumPy amin is defined as 
+numpy.amin(a, axis=None, out=None, keepdims=False)
+So if we use Min and Numpy is installed in the system. Then
+SymPy use NumPy for lambdify method.
+So when we pass 
+l(1, 2, 3)
+Then it takes a =1 ,axis=2,out=3
+where a is list of numbers for which we want minimum.
+Sympy mapping with NumPy amin is not correct.
+
+* **(Unmerged)** [PR #10444](https://github.com/sympy/sympy/pull/10444) : integration of summation type expressions.
+Fixes #7827
+
+* **(Unmerged)** [PR #10460](https://github.com/sympy/sympy/pull/10460) : solveset is now able to solve XFAIL test_issue_failing_pow. `assert solveset(x**(S(3)/2) + 4, x, S.Reals) == S.EmptySet`
+
+* **(Closed)** [PR #10482](https://github.com/sympy/sympy/pull/10482) : This is able to give solutions in reduced and known easy form in many cases. 
+Fixes #9824 #10426
+
+* **(Unmerged)** [PR #10494](https://github.com/sympy/sympy/pull/10494): Few lines added in docs for singleton, S
+
+* **(Unmerged)** [PR #10502](https://github.com/sympy/sympy/pull/10502): Needed a  [list](https://github.com/sympy/sympy/pull/10502/files#diff-e2a46e260ac6a40415353a416f21fd4fR1349) which stores about if particular `cond` solution is added or not.Otherwise it may not add result , like previously if `cond` solution is not added but still [if condition](https://github.com/sympy/sympy/pull/10502/files#diff-e2a46e260ac6a40415353a416f21fd4fR1368) true(for this particular issue's testcase) and then it will mark `matches_other_piece = True` so this solution couldn't be add into [result](https://github.com/sympy/sympy/pull/10502/files#diff-e2a46e260ac6a40415353a416f21fd4fR1377) 
+ Fixes #10122
+
+* **(Unmerged)** [PR #10542](https://github.com/sympy/sympy/pull/10542): Need to pass if integral have symbolic upper and lower bound.
+Fixes : #10434
+
+* **(Unmerged)** [PR #10547](https://github.com/sympy/sympy/pull/10547): Problem was solveset was assuming that condition symbol is same as symbol for which it is finding solution. so there was problem when condition doesn't contains the solution symbol.
+Now is storing the symbols of condition and defining the interval accordingly for all the symbols.
+Fixes : #10534
+
+* **(Unmerged)** [PR #10550](https://github.com/sympy/sympy/pull/10550): solveset_real need to check symbol in piecewise-condition.Expression with multiple abs ,having Piecewise solution as 0.
+Fixes :  #10122 and #10534
+
+* **(Closed)** [PR #10552](https://github.com/sympy/sympy/pull/10552): solveset hyperbolic Functions.
+```
+# complex solution
+>>> solveset(sinh(x))
+{n⋅ⅈ⋅π | n ∊ ℤ}
+# Real solution
+>>> solveset(sinh(x), x, S.Reals)
+{0}
+
+```
+Fixes #9531 , #9824 , #10426 #7914 and #9606
+
+* **(Unmerged)** [PR #10575](https://github.com/sympy/sympy/pull/10575): linsolve now able to solve unsimplified equations having const variable.
+Fixes :  #10568 One testcase 
+
+* **(Unmerged)** [PR #10579](https://github.com/sympy/sympy/pull/10579): modified domain range if denominator is zero.
+Fixes : Fixes #8715
+
+* **(Merged)** [PR #10622](https://github.com/sympy/sympy/pull/10622): Decompogen checking whether function contains `symbol` or not.
+
+* **(Unmerged)** [PR #10649](https://github.com/sympy/sympy/pull/10649): replacing solver in some module.
+
+* **(Unmerged)** [PR #10689](https://github.com/sympy/sympy/pull/10689): Real solution for some `const**(symbol)` type equation.
+Fixes Real solution for #10688 
+
+* **(Unmerged)** [PR #10713](https://github.com/sympy/sympy/pull/10713): proposing a method to get general form for list of args.
+
+* **(Unmerged)** [PR #10733](https://github.com/sympy/sympy/pull/10733): Rewriting #10552 and #10482 with extensions.
+ Fixes #10671 #7914 #9531 #9606 #9824 #10426 #10217 and most of the XFAIL present in test_solveset.
+
+* **(Unmerged)** [PR #10764](https://github.com/sympy/sympy/pull/10764): TODO part of #10733
+ Fixes #10671 #7914 #9531 #9606 #9824 #10426 #10217 and most of the XFAIL present in test_solveset.
+
+
+
+### Bugs/issues reported:
+* [Issue #10033](https://github.com/sympy/sympy/issues/10033) : wrong answer by Inequality solver.
+
+* [Issue #10313](https://github.com/sympy/sympy/issues/10313) :Need good description about Dot printing.
+
+* [Issue #10453](https://github.com/sympy/sympy/issues/10453) : integrate return wrong answer (inverse trigonometric functions).
+
+* [Issue #10568](https://github.com/sympy/sympy/issues/10568) : linsolve Returns EmptySet() if equation is not simplified.
+
+* [Issue #10688](https://github.com/sympy/sympy/issues/10688) : Not able to solve some `const**(symbol)` type equation.
+
+# The Project
+
+## Brief Overview
+
+*SymPy already has a pretty powerful solve function. But it has a lot of major issues.*
+
+
+# The Plan
+
+
+
+
+### Basic Idea 
+
+#### I. 
+
+
+-----------------
+
+## Timeline
+
+
+#### Community Bonding Period & Week 1
+* Create 
+
+#### Week 2
+* S
+#### Week 3 & 4
+* I
+
+#### Week 5 & 6
+Work on 
+*
+
+#### Week 7 & 8
+
+
+#### Week 9
+
+
+#### Week 10 & 11
+* 
+#### Week 12
+*
+
+
+#### Week 13
+* 
+
+#### Any Plans/Commitment (During GSoC)
+* .
+
+#### Future Plans (After GSoC)
+* 
+
+# References
+* [1] Mailing List Discussion: [https://groups.google.com/forum/#!topic/sympy/_PbRL7QNbqk](https://groups.google.com/forum/#!topic/sympy/_PbRL7QNbqk)
+* [2] Harsh Gupta's [GSoC Application](https://github.com/sympy/sympy/wiki/GSoC-2014-Application-Harsh-Gupta%3A-Solvers)
+* [3] [Issue #7482](https://github.com/sympy/sympy/issues/7482) : Implement sets to Boolean and Boolean to set transformations for multidimensional/multivariate sets and Boolean
+* [4] [Issue #6659](https://github.com/sympy/sympy/issues/6659) : solve() is a giant mess
+* [5] [On the Lambert W Function](http://www.apmaths.uwo.ca/~djeffrey/Offprints/W-adv-cm.pdf)
+* [6] [Lambert's W Function in Maple](http://citeseerx.ist.psu.edu/viewdoc/download?doi=10.1.1.33.2556&rep=rep1&type=pdf)
+* [7] [Using the Lambert W Function, a.k.a. ProductLog](http://2000clicks.com/mathhelp/BasicSimplifyingLambertWFunction.aspx)
+* [8] [General Linear Solve](https://github.com/sympy/sympy/pull/2580)
+* [14] [Implementation of Equation Solvers](https://groups.google.com/forum/#!msg/sympy/42GdMJ9ssyM/swC6bHVunP8J)
+* [15] [Solution of Linear Systems](http://www.mathcs.emory.edu/~haber/math315/chap3.pdf)
+* [16] [LambertW Simplifications](https://github.com/sympy/sympy/issues/5080)
