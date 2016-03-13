@@ -172,10 +172,11 @@ Work on
 * 
 
 #### Any Plans/Commitment (During GSoC)
-* .
+* If I got selected then I will give full time to my Project.I usually spend my all time with my Laptop in spare time, so I am sure that I can complete my project. 
+* I will write my blog, for this GSoC project weekly here : [My blog](http://shekharrajak.github.io/MyBlog/index.html).Right now it is just filled with random text.I created this blog just for the GSoC(inspired from Amit kumer).
 
 #### Future Plans (After GSoC)
-* 
+* If I stuck some where in implementation I will complete them after the GSoC after getting the solution.I will continue my contribution and active in Sympy gitter chat.
 
 # References
 * [1] Mailing List Discussion: [https://groups.google.com/forum/#!topic/sympy/_PbRL7QNbqk](https://groups.google.com/forum/#!topic/sympy/_PbRL7QNbqk)
