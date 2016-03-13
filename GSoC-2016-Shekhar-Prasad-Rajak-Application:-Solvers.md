@@ -171,6 +171,12 @@ Work on
 #### Week 13
 * 
 
+How do I fit in?
+-----------------
+
+her write
+
+
 #### Any Plans/Commitment (During GSoC)
 * If I got selected then I will give full time to my Project.I usually spend my all time with my Laptop in spare time, so I am sure that I can complete my project. 
 * I will write my blog, for this GSoC project weekly here : [My blog](http://shekharrajak.github.io/MyBlog/index.html).Right now it is just filled with random text.I created this blog just for the GSoC(inspired from Amit kumer).
@@ -187,6 +193,22 @@ Work on
 * [6] [Lambert's W Function in Maple](http://citeseerx.ist.psu.edu/viewdoc/download?doi=10.1.1.33.2556&rep=rep1&type=pdf)
 * [7] [Using the Lambert W Function, a.k.a. ProductLog](http://2000clicks.com/mathhelp/BasicSimplifyingLambertWFunction.aspx)
 * [8] [General Linear Solve](https://github.com/sympy/sympy/pull/2580)
+* [14] [Implementation of Equation Solvers](https://groups.google.com/forum/#!msg/sympy/42GdMJ9ssyM/swC6bHVunP8J)
+* [15] [Solution of Linear Systems](http://www.mathcs.emory.edu/~haber/math315/chap3.pdf)
+* [16] [LambertW Simplifications](https://github.com/sympy/sympy/issues/5080)
+* [1] Mailing List Discussion: [https://groups.google.com/forum/#!topic/sympy/_PbRL7QNbqk](https://groups.google.com/forum/#!topic/sympy/_PbRL7QNbqk)
+* [2] Harsh Gupta's [GSoC Application](https://github.com/sympy/sympy/wiki/GSoC-2014-Application-Harsh-Gupta%3A-Solvers)
+* [3] [Issue #7482](https://github.com/sympy/sympy/issues/7482) : Implement sets to Boolean and Boolean to set transformations for multidimensional/multivariate sets and Boolean
+* [4] [Issue #6659](https://github.com/sympy/sympy/issues/6659) : solve() is a giant mess
+* [5] [On the Lambert W Function](http://www.apmaths.uwo.ca/~djeffrey/Offprints/W-adv-cm.pdf)
+* [6] [Lambert's W Function in Maple](http://citeseerx.ist.psu.edu/viewdoc/download?doi=10.1.1.33.2556&rep=rep1&type=pdf)
+* [7] [Using the Lambert W Function, a.k.a. ProductLog](http://2000clicks.com/mathhelp/BasicSimplifyingLambertWFunction.aspx)
+* [8] [General Linear Solve](https://github.com/sympy/sympy/pull/2580)
+* [9] [Convert from a system of linear equations to a matrix](https://groups.google.com/forum/#!topic/sympy/Wqs1OhTBexg/discussion)
+* [10] [MathWorks: Convert set of linear equations to matrix form](http://in.mathworks.com/help/symbolic/equationstomatrix.html)
+* [11] [find singularities for any expression @smichr](https://github.com/sympy/sympy/pull/2925)
+* [12] [Complex Interval Arithmetic with some Applications](http://interval.louisiana.edu/Moores_early_papers/Boche_complex.pdf)
+* [13] [Complex interval arithmetic using polar form](http://citeseerx.ist.psu.edu/viewdoc/download?doi=10.1.1.101.9298&rep=rep1&type=pdf)
 * [14] [Implementation of Equation Solvers](https://groups.google.com/forum/#!msg/sympy/42GdMJ9ssyM/swC6bHVunP8J)
 * [15] [Solution of Linear Systems](http://www.mathcs.emory.edu/~haber/math315/chap3.pdf)
 * [16] [LambertW Simplifications](https://github.com/sympy/sympy/issues/5080)
