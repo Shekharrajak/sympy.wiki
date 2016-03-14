@@ -410,6 +410,8 @@ I have implemented a demo `genform` method in this PR https://github.com/sympy/s
 
 #### 2.2 Trigonometric Equation and System of Equations solver
 
+#### 2.2.1 Trigonometric Equation
+
 In this case we need to improve `solve_trig` method to handle some complicated equations.I have tried some changes in [PR #10733](https://github.com/sympy/sympy/pull/10733/files#diff-eec0422923e8f100745c015cd8fdd6cfR390) . This change is giving simplified solution for all trigonometric functions and using this change I have fixed many bugs in that PR. 
 
 But still we need improvement in `solve_trig` method for `solveset(sin(x)**3 + cos(3*x) ,x,S.Reals)`.
@@ -419,6 +421,28 @@ It seems there are two ways :
 
 *  Do `expand(Trig = true)` and `rewrite` the expression in `sin`, `cos`, then use `factor` , `decompogen` methods.
 Thereafter we may get `f1(x)*f2(x)*f3(x)..` now solve for `f1(x) =0`, `f2(x)=0` and so on.Union of all these solution will be final answer.
+
+
+#### 2.2.1 Trigonometric System of Equations
+
+Accordingly pass system of Trigonometric equation in `trigsolve` method (say).
+In this method do `expand(Trig = true)` and `rewrite` in `sin`, `cos`, each equation passed in the system and simplify. This will ensure that all have same arguments (means in sin(A) , cos(B) . A == B )
+Now replace `sin`, `cos` with Dummy variables and solve them using `linsolve` or `nlinsolve` .Use methods like `diophantine` have `classify_diop` which returns the type of the equation.(ODE also have hint system)
+
+### Phase 3
+
+#### 3.1 Solution in S.Interger from Solveset using diophantine.py
+
+Whenever `domain = S.Integers` it should call methods present in `diophantine.py`. It seems mostly we should use `diop_solve` method to get `S.Integers`. There are many types of equation is implemented in `diophantine.py` .
+
+Right now we can pass only one symbol in `solveset`, so to get integer solution first check domain and call `diop_solve` get the solution like old solvers formate, change the format accordingly for solveset and return the solution for the `symbol`.
+
+We can implement more things into `diophantine` like `FiniteSet`, `ImageSet`, `Piecewise` etc.
+
+#### 3.2 System of Inequalities
+
+
+#### 3.3 General solution for inverse trigonometric fucntions
 
 
 
