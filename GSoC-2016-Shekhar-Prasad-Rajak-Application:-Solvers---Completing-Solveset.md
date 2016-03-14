@@ -145,12 +145,32 @@ My main intention is to implement :
 
 # The Plan
 
+#### 1. Trigonometric Equation Solver : 
+
+Right now solveset can't handle this : `solveset(sin(2*x) - cos(2*x) -1,x)`, I tried to solve some XFAIL testcases in this PR https://github.com/sympy/sympy/issues/10733  so this returns : 
+```
+>>> solveset(sin(2*x) - cos(2*x) -1, x, S.Reals)
+⎧      π        ⎫   ⎧      π        ⎫
+⎨n⋅π - ─ | n ∊ ℤ⎬ ∪ ⎨n⋅π + ─ | n ∊ ℤ⎬
+⎩      2        ⎭   ⎩      4        ⎭
+```
+But still it can't handle `solveset(sin(x)**3 + cos(3*x) ,x,S.Reals)`. To solve this problem I came across an idea (during discussion in [google group](https://groups.google.com/forum/#!topic/sympy/XhgBx2bVFaA) ) that we can solve the trigonometric equation g = 0 where g is a trigonometric polynomial. We can convert that into a polynomial system by expanding the sines and cosines in it, replacing `sin(x)` and `cos(x)` by two new variables `s` and `c`.
+before that need to check arguments are same or not.It should not be like `sin(x)` and `cos(x**2)`.
+So now we have two variables and 1 equation another equation we know is :`s2 + c2 − 1 = 0`.Means `sin(x)**2 + cos(x)**2 =1`.
+For `tan`,`sec` ; `cot`,`cosec` we convert all the trigonometric functions into `sin` and `cos` ,and solve them for all cases.Then solve the system of equation will give solution for `s` and `c`. 
+Now replacing `s -> sin` and `c-> cos` and then `Solveset` can easily solve Eq(sin(x),<constant>) types of equations.
+For example if we have equations like : 
+`sin(x)**3 + cos(3*x) = 0`
+then by `expand(trig = true)` we can get :
+`s**3 + 4*(c**3) - 3*c =0  #(cos(3*x) expand)`
+Similar things can be applied for hyperbolic functions.Using `fu` module, `rewrite` and `trigsimp` we can simplify the equations.
+
+Another case is when equation have nested Trigonometric functions. something like https://github.com/sympy/sympy/issues/10217
+
+I tried to fix this here : https://github.com/sympy/sympy/pull/10764
 
 
 
-### Basic Idea 
-
-#### I. 
 
 
 -----------------
