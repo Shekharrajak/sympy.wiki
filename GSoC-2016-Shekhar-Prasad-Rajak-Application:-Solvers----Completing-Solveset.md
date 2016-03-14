@@ -408,6 +408,19 @@ _Psuedo-code: _
 
 I have implemented a demo `genform` method in this PR https://github.com/sympy/sympy/pull/10713
 
+#### 2.2 Trigonometric Equation and System of Equations solver
+
+In this case we need to improve `solve_trig` method to handle some complicated equations.I have tried some changes in [PR #10733](https://github.com/sympy/sympy/pull/10733/files#diff-eec0422923e8f100745c015cd8fdd6cfR390) . This change is giving simplified solution for all trigonometric functions and using this change I have fixed many bugs in that PR. 
+
+But still we need improvement in `solve_trig` method for `solveset(sin(x)**3 + cos(3*x) ,x,S.Reals)`.
+It seems there are two ways : 
+
+*  Do `expand(Trig = true)` and `rewrite` the expression in `sin`, `cos`. Use another Trigonometric identities accordingly mostly `sin(x)**2 + cos(x)**2 -1 =0` will help. Now using two Dummy variable `s` and `c` solve the equation using `linsolve` or `nlinsolve` accordingly. Then replace the Dummy variable with `sin`, `cos` and solve using `_solve_trig` and union.
+
+*  Do `expand(Trig = true)` and `rewrite` the expression in `sin`, `cos`, then use `factor` , `decompogen` methods.
+Thereafter we may get `f1(x)*f2(x)*f3(x)..` now solve for `f1(x) =0`, `f2(x)=0` and so on.Union of all these solution will be final answer.
+
+
 
 ------------------
 
