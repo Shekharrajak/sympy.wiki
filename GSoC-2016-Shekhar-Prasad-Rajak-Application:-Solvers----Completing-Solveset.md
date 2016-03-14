@@ -374,6 +374,14 @@ Right now we have `tsolve` which works pretty good.
       [LambertW(2)/2]
 
 So instead of this we need a more modular and extensible transcendental equation solver.
+`solve(4**(2*(x**2) + 2*x) - 8, x)` uses `_tsolve` to get solution, but in `solveset` these types equations
+are usually taken care by `_invert` and last else statement of `-solveset`. But `_invert` is not able to return 
+symbol in `lhs`.
+One thing we can do is improve `_invert` method where `is_Pow` type equations are handled and at last check
+for `LambertW` pattern in the equation like `_tsolve` do, then after the proper simplification call `_solve_lambert`, which is defined in `bivariate.py` . So in this way we can add get solution in `LambertW`.
+
+To improve `_invert` method where `is_Pow` type equations are handled, we have to simplify equation after taking `log` both side then pass again to `_invert` method in a proper way.
+
 
 
 
