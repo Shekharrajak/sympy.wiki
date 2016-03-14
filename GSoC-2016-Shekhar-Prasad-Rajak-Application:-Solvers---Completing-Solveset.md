@@ -166,12 +166,54 @@ then by `expand(trig = true)` we can get :
 Similar things can be applied for hyperbolic functions.Using `fu` module, `rewrite` and `trigsimp` we can simplify the equations.
 
 Another case is when equation have nested Trigonometric functions. something like https://github.com/sympy/sympy/issues/10217
+One example is `solveset(sin(3*x)-1,x, S.Reals)` from the master branch `NotImplementedError:`
+I fix these types of issues here : https://github.com/sympy/sympy/pull/10764  https://github.com/sympy/sympy/pull/10733
 
-I tried to fix this here : https://github.com/sympy/sympy/pull/10764
+There are many more [trigonometric identities](https://en.wikipedia.org/wiki/List_of_trigonometric_identities)like
+
+       >>> Sum(sin(n*pi/n), (n,1,m)).doit()
+       0
+       >>> product(sin(n*pi/n), (n,1,m)).doit()
+        m
+       0      #answer is pi/2
+       >>> asin(x) + acos(x)
+       acos(x) + asin(x)   # ans is pi/2
+
+don't give correct answer.
 
 
+#### 2. Simplified general form for trigonometric solution: 
 
 
+Right now `Sympy` returns not simplified general form.If you paste this `solveset(cos(x) + cos(3*x) + cos(5*x),x)` then you will get 
+
+`ImageSet(Lambda(_n, 2*_n*pi + pi/2), Integers()) U ImageSet(Lambda(_n, 2*_n*pi - pi/2), Integers()) U                       ImageSet(Lambda(_n, 2*_n*pi - 2*pi/3), Integers()) U ImageSet(Lambda(_n, 2*_n*pi + 2*pi/3), Integers()) U    ImageSet(Lambda(_n, 2*_n*pi - pi/3), Integers()) U ImageSet(Lambda(_n, 2*_n*pi + pi/3), Integers()) U ImageSet(Lambda(_n, 2*_n*pi - 5*pi/6), Integers()) U ImageSet(Lambda(_n, 2*_n*pi + 5*pi/6), Integers()) U ImageSet(Lambda(_n, 2*_n*pi - pi/6), Integers()) U ImageSet(Lambda(_n, 2*_n*pi + pi/6), Integers())`
+
+which can be simplified as `(2*n +1)*pi/6`, `(2*n -1)*pi/6`. Similarly many other solutions can be simplified.
+I found a solution for this after some discussion in Quora, thanks to active Mathematicians in Quora: 
+
+If we have terms like  `pi/6`, `pi/2`, `5*pi/6`, `7*pi/6`, `3*pi/2`.
+One way of approaching a sequence like this is this:
+* Take differences until the differences are all equal. In this case, the first differences are all pi/3. This indicates that you can fit a linear function in  nn . If it had been necessary to calculate the second differences then one would have had to fit a quadratic function in  nn . And so on. Very often one can calculate all possible differences without reaching equal differences. Then it's necessary to try something else.
+* Since a linear function will work fit  `a*n+b`, where  `a`  and  `b`  are arbitrary constants. To do this, set: `pi/6=a+b` (using the first term) and `pi/2=2*a+b` (using the second term), then solve for  `a`  and  `b` . Now you have a function that should represent all of the terms.
+
+So actually we need a method that can make general from from the given terms.
+Some part of above steps,I tried to implement here : https://github.com/sympy/sympy/pull/10713
+
+Right now `Sympy` 
+
+               >>> solveset(sin(x), x)
+               {2⋅n⋅π | n ∊ ℤ} ∪ {2⋅n⋅π + π | n ∊ ℤ}
+
+but this should be `imageset(Lambda(n, n*pi), S.Integers)`
+
+I opened a PR https://github.com/sympy/sympy/pull/10552 which gives simplified answer for this simple equation, but not for all.It passes [testcase](https://github.com/sympy/sympy/pull/10552/files#diff-85baa04bbf4e1dfd9128782738e45424R736) .If we add above steps then it can returns simplified solution for all.
+
+
+#### 3. Non linear system of equations:
+
+I found that one of the good way may 
+be substitution method (for [simple cases](http://www.purplemath.com/modules/syseqgen5.htm) ) and Using the Quadratic Formula ( some [complicated cases](http://www.purplemath.com/modules/syseqgen6.htm) ). `solver` use these methods for most of the cases.
 
 -----------------
 
