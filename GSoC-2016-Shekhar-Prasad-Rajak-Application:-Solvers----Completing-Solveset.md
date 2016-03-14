@@ -317,6 +317,52 @@ Also like `solvers`, need to implement function solver in `solveset` :
 
 I am sure that during the execution I will get some more ideas,issues, then we need to solve these issues and implement new ideas/method accordingly.
 
+### Phase I
+
+#### Implement Non linear system of Equation solver : nlinsolve
+
+Use `solve_poly_system` from `polysys.py`. 
+Pseudo-code representation of the rough structure: 
+ 
+```
+def nlinsolve(equations, *symbols):
+    from sympy.solvers.polysys import solve_poly_system
+    
+    if not equations:
+        return []
+
+    polys = []
+    failed = []
+
+    for equation in equations:
+        f = sympify(equation)
+        if isinstance(f, Equality):
+            f = f.lhs - f.rhs
+
+        poly = Poly(f)
+        if poly is not None:
+            polys.append(poly)
+        else:
+            failed.append(f)
+    result = S.Empty()
+    if not polys:
+        solved_syms = []
+    else:
+            if len(symbols) > len(polys):
+                # handle like solvers do
+                # code here..
+            else:
+                try:
+                    result = solve_poly_system(polys, *symbols)
+                    solved_syms = symbols
+                except NotImplementedError:
+                    # condition Set return or not implemented error
+    if result:
+        # return solution in FiniteSet
+```
+ 
+
+
 ------------------
 
 ## Timeline
