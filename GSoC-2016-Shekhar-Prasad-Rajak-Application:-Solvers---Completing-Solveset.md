@@ -210,10 +210,28 @@ but this should be `imageset(Lambda(n, n*pi), S.Integers)`
 I opened a PR https://github.com/sympy/sympy/pull/10552 which gives simplified answer for this simple equation, but not for all.It passes [testcase](https://github.com/sympy/sympy/pull/10552/files#diff-85baa04bbf4e1dfd9128782738e45424R736) .If we add above steps then it can returns simplified solution for all.
 
 
-#### 3. Non linear system of equations:
+#### 3. Non linear Multivariate System of Equations & Multivariate Equations:
 
-I found that one of the good way may 
-be substitution method (for [simple cases](http://www.purplemath.com/modules/syseqgen5.htm) ) and Using the Quadratic Formula ( some [complicated cases](http://www.purplemath.com/modules/syseqgen6.htm) ). `solver` use these methods for most of the cases.
+##### I simple non linear system 
+
+I found that one of the good way may be substitution method (for [simple cases](http://www.purplemath.com/modules/syseqgen5.htm) ) and Using the Quadratic Formula ( some [complicated cases](http://www.purplemath.com/modules/syseqgen6.htm) ). `solver` use these methods for most of the cases.
+
+##### II Multivariate Equation system
+
+`solve_poly_system` method is used to solve multivariate system of equations, which is returning solution very accurately. I didn't find any issue on it.So to implement this in `solveset` we need a proper method that can handle multivariate system of equations using `polysys.py` where polynomial system of equations is handled in old `solver`.
+
+##### III Transcendental Equation 
+
+`Solver` uses `_tsolve` and `bivariate.py`  to handle transcendental equation `_tsolve`
+does a very good job in solving a large space of transcendental equations.After the discussion I found that
+the problem lies in the fact that it's very messy and not very extensible. It is 
+difficult to add solving of more class of transcendental equations, so it's very
+important to write a more modular and extensible transcendental equation
+solver. _tsolve also uses bivariate.py for most of the processing, though
+you can note that there aren't many direct calls to solve() in the bivariate.py
+except one or two, So it would be great if we could directly use (call) bivariate.py for
+writing transcendental equation solver in solveset.
+
 
 -----------------
 
@@ -263,7 +281,7 @@ I will have my exams 5 may to 15 May, So in this period I can spend 2 hours only
 #### Week 15, 16, 17 [ 1 August - 23 August]
 
 *  Finishing above works if it is remaining.
-*  Improve inequality solver , work on ODE, to make it more simpler.
+*  Improve inequality solver ,Implement function solver in solveset, work on ODE, to make it more simpler.
 *  Replace all internal `solve()` calls with `solveset()`
 *  Work on `imageset` to get answer for particular value of `n` in `solveset`.
 
