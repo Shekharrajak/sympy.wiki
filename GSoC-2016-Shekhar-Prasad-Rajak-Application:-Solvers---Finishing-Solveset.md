@@ -157,9 +157,14 @@ My main intention is to implement :
 
 ## Timeline
 
+This project may take more time (15+ week), but I am sure that I can complete this project.If something remains in GSoC then I'll try to complete them after the GSoC. As far as Community bonding is concerned, I have been working with SymPy for around 6 months and active in gitter chat room since August 2015, So I am quite familiar with the Development Workflow and almost know all the methods in `Solveset` and `Solvers` module.
+I will have my exams 5 may to 15 May, So in this period I can spend 2 hours only.Thereafter I will be able to spend my full time on this project till August.
 
-#### Community Bonding Period & Week 1
-* Create 
+#### Community Bonding Period Week 1,2,3 [ 22 aprial - 14 may]
+
+*  Implement Non linear multivariate equation system using `solve_poly_system` in `polysys.py`.
+*  Add a method that will handle the multivariate equation system.
+*  Submitting PR/commits in each 3-4 days and make required changes.
 
 #### Week 2
 * S
