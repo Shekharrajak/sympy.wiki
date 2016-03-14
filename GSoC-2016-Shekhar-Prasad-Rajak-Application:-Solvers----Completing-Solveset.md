@@ -281,7 +281,7 @@ and then implement _ Diophantine equation_ algorithm to solve `ax + by = c` for 
 To connect them; `solveset` must be able to pass more than 1 variable for solution.Otherwise whenever there is `S.Integers` then call to `diophantine.py` methods according to the equation then retrurn answer in `solveset` format using `FiniteSet`, `ImageSet` accordingly.
 
 
-#### 5. Inequalities
+#### 5. Inequalities & Functional equation solver 
 
      >>> solveset(x**4 - 7*(x**2) + 4*x + 20 >=0,x ,S.Reals)
      (-∞, ∞)  # ans is 2
@@ -291,14 +291,14 @@ To connect them; `solveset` must be able to pass more than 1 variable for soluti
 I found this example here : http://www.cantab.net/users/henry.liu/inequalities.pdf
 In this link almost all the examples can't be done using `sympy` master branch.
 Some main feature that can be added is : `minimise`, `maximize` etc.
-Reference : https://reference.wolfram.com/language/tutorial/MinimizationAndMaximization.html
+Already there is one issue opened https://github.com/sympy/sympy/issues/4173
 
 
 -----------------
 
 ## Timeline
 
-This project may take more time (15+ week), but I am sure that I can complete this project.If something remains in GSoC then I'll try to complete them after the GSoC. As far as Community bonding is concerned, I have been working with SymPy for around 6 months and active in gitter chat room since August 2015, So I am quite familiar with the Development Workflow and almost know all the methods in `Solveset` and `Solvers` module.
+This project may take more time (15+ week),  I am confident that I have the skills and the experience to succesfully complete the project.If something would remains in GSoC then I'll try to complete them after the GSoC. As far as Community bonding is concerned, I have been working with SymPy for around 6 months and active in gitter chat room since August 2015, So I am quite familiar with the Development Workflow and almost know all the methods in `Solveset` and `Solvers` module.
 I will have my exams 5 may to 15 May, So in this period I can spend 2 hours only.Thereafter I will be able to spend my full time on this project till August.
 
 #### Community Bonding Period Week 1,2,3 (exams time) [ 22 aprial - 14 may]
@@ -353,8 +353,9 @@ I have good working experience with sympy and I am familiar with senior develope
 
 #### Any Plans/Commitment (During GSoC)
 
-* I will write my blog, for this GSoC project weekly here : [My blog](http://shekharrajak.github.io/MyBlog/index.html).Right now it is just filled with random text.I created this blog just for the GSoC.
 * I don't have any specific plan for this summer, so I can spend my full time on this project.
+* I will write my blog, for this GSoC project weekly here : [My blog](http://shekharrajak.github.io/MyBlog/index.html).Right now it is just filled with random text.I created this blog just for the GSoC.
+
 
 #### Future Plans (After GSoC)
 
@@ -381,4 +382,4 @@ I have good working experience with sympy and I am familiar with senior develope
 * [12] [Amit's blog for GSoC](http://iamit.in/blog/)
 * [13] [Solveset Documentation](https://github.com/sympy/sympy/blob/master/doc/src/modules/solvers/solveset.rst)
 * [14] [issues/10006](https://github.com/sympy/sympy/issues/10006)
-
+* [15] [MinimizationAndMaximization](https://reference.wolfram.com/language/tutorial/MinimizationAndMaximization.html)
