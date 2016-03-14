@@ -281,7 +281,7 @@ and then implement _ Diophantine equation_ algorithm to solve `ax + by = c` for 
 To connect them; `solveset` must be able to pass more than 1 variable for solution.Otherwise whenever there is `S.Integers` then call to `diophantine.py` methods according to the equation then retrurn answer in `solveset` format using `FiniteSet`, `ImageSet` accordingly.
 
 
-#### 5. Inequalities & Functional equation solver 
+#### 5. Inequalities & Equation solver having functions
 
      >>> solveset(x**4 - 7*(x**2) + 4*x + 20 >=0,x ,S.Reals)
      (-∞, ∞)  # ans is 2
@@ -293,9 +293,21 @@ In this link almost all the examples can't be done using `sympy` master branch.
 Some main feature that can be added is : `minimise`, `maximize` etc.
 Already there is one issue opened https://github.com/sympy/sympy/issues/4173
 
+Also like `solvers` need to implement function solver like : 
+
+    f, g = map(Function, 'fg')
+    fx, gx = f(x), g(x)
+    assert solve([fx + y - 2, fx - gx - 5], fx, y, gx) == \
+        {fx: gx + 5, y: -gx - 3}
+    assert solve(fx + gx*x - 2, [fx, gx]) == {fx: 2, gx: 0}
+    assert solve(fx + gx**2*x - y, [fx, gx]) == [{fx: y - gx**2*x}]
+    assert solve([f(1) - 2, x + 2]) == [{x: -2, f(1): 2}]
 
 -----------------
 
+## Execution 
+
+------------------
 ## Timeline
 
 This project may take more time (15+ week),  I am confident that I have the skills and the experience to succesfully complete the project.If something would remains in GSoC then I'll try to complete them after the GSoC. As far as Community bonding is concerned, I have been working with SymPy for around 6 months and active in gitter chat room since August 2015, So I am quite familiar with the Development Workflow and almost know all the methods in `Solveset` and `Solvers` module.
