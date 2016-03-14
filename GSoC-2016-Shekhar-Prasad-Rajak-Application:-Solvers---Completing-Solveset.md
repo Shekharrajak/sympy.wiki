@@ -220,9 +220,35 @@ I found that one of the good way may be substitution method (for [simple cases](
 
 `solve_poly_system` method is used to solve multivariate system of equations, which is returning solution very accurately. I didn't find any issue on it.So to implement this in `solveset` we need a proper method that can handle multivariate system of equations using `polysys.py` where polynomial system of equations is handled in old `solver`.
 
-##### III Transcendental Equation 
+I found another good way to solve these types of equations in this link (page 9 example 2.2)
+http://people.math.gatech.edu/~aleykin3/math4803spr13/BOOK/chapter1.pdf
+So here we need to construct a `Res(f1,f2 )` matrix.I hope this method will work for most of the equation.
+So if there is any problem in solving any polynomial multivariate equation system then this may help.
 
-`Solver` uses `_tsolve` and `bivariate.py`  to handle transcendental equation `_tsolve`
+##### III Transcendental Equation and Multivariate Equation
+
+       >>> a =symbols('a')
+       >>> solve(x**(2*a) + 2*(x**a) +1,x)
+       ⎡a ____⎤
+       ⎣╲╱ -1 ⎦
+      >>> solveset(x**(2*a) + 2*(x**a) +1,x)
+      ConditionSet(x, Eq(x**(2*a) + 2*x**a + 1, 0), Complexes((-oo, oo) x (-oo, oo), False))
+      >>> solveset(log(x) + 2*x, x)
+      {x | x ∊ ℂ ∧ 2⋅x + log(x) = 0}
+      >>> solve(log(x) + 2*x, x)
+      [LambertW(2)/2]
+
+The first one would be solved by decomposing with y = x**a , we need to use `decompogen` method implemented last year 
+https://github.com/sympy/sympy/pull/9831 to solve these types of equations.
+For the second one I think there’s just a bunch of `lambertw` code in solve that needs to be translated to solveset.
+Some more examples are : 
+
+       >>> print solveset(5**(x**2) - 5**(6-x),x, S.Reals)
+       ConditionSet(x, Eq(5**(x**2) - 5**(-x + 6), 0), (-oo, oo)
+       >>> solveset(x+log(x)-3,x)
+       {x | x ∊ ℂ ∧ x + log(x) - 3 = 0}
+
+`Solver` uses `_tsolve` and `bivariate.py`  to handle transcendental equation. `_tsolve`
 does a very good job in solving a large space of transcendental equations.After the discussion I found that
 the problem lies in the fact that it's very messy and not very extensible. It is 
 difficult to add solving of more class of transcendental equations, so it's very
@@ -253,6 +279,19 @@ https://github.com/sympy/sympy/pull/1790
 and then implement _ Diophantine equation_ algorithm to solve `ax + by = c` for integer solution of `x`,`y`.
 `Diophantine` is implemented in `diophantine.py` but not connected with solveset.
 To connect them; `solveset` must be able to pass more than 1 variable for solution.Otherwise whenever there is `S.Integers` then call to `diophantine.py` methods according to the equation then retrurn answer in `solveset` format using `FiniteSet`, `ImageSet` accordingly.
+
+
+#### 5. Inequalities
+
+     >>> solveset(x**4 - 7*(x**2) + 4*x + 20 >=0,x ,S.Reals)
+     (-∞, ∞)  # ans is 2
+     >>> solve(x**4 - 7*(x**2) + 4*x + 20 >=0,x)
+    -∞ < x ∧ x < ∞   # ans is 2
+
+I found this example here : http://www.cantab.net/users/henry.liu/inequalities.pdf
+In this link almost all the examples can't be done using `sympy` master branch.
+Some main feature that can be added is : `minimise`, `maximize` etc.
+Reference : https://reference.wolfram.com/language/tutorial/MinimizationAndMaximization.html
 
 
 -----------------
@@ -321,31 +360,25 @@ I have good working experience with sympy and I am familiar with senior develope
 
 * If I stuck some where in implementation, I will complete them after the GSoC on getting the solution.I will continue my contribution and will be active in Sympy community.
 
+##  Previous discussions
+
+* https://groups.google.com/forum/#!topic/sympy/XhgBx2bVFaA
+* https://github.com/sympy/sympy/wiki/Solveset-and-Solver-Discussion
+
 # References
-* [1] Mailing List Discussion: [https://groups.google.com/forum/#!topic/sympy/_PbRL7QNbqk](https://groups.google.com/forum/#!topic/sympy/_PbRL7QNbqk)
-* [2] Harsh Gupta's [GSoC Application](https://github.com/sympy/sympy/wiki/GSoC-2014-Application-Harsh-Gupta%3A-Solvers)
-* [3] [Issue #7482](https://github.com/sympy/sympy/issues/7482) : Implement sets to Boolean and Boolean to set transformations for multidimensional/multivariate sets and Boolean
-* [4] [Issue #6659](https://github.com/sympy/sympy/issues/6659) : solve() is a giant mess
-* [5] [On the Lambert W Function](http://www.apmaths.uwo.ca/~djeffrey/Offprints/W-adv-cm.pdf)
-* [6] [Lambert's W Function in Maple](http://citeseerx.ist.psu.edu/viewdoc/download?doi=10.1.1.33.2556&rep=rep1&type=pdf)
-* [7] [Using the Lambert W Function, a.k.a. ProductLog](http://2000clicks.com/mathhelp/BasicSimplifyingLambertWFunction.aspx)
-* [8] [General Linear Solve](https://github.com/sympy/sympy/pull/2580)
-* [14] [Implementation of Equation Solvers](https://groups.google.com/forum/#!msg/sympy/42GdMJ9ssyM/swC6bHVunP8J)
-* [15] [Solution of Linear Systems](http://www.mathcs.emory.edu/~haber/math315/chap3.pdf)
-* [16] [LambertW Simplifications](https://github.com/sympy/sympy/issues/5080)
-* [1] Mailing List Discussion: [https://groups.google.com/forum/#!topic/sympy/_PbRL7QNbqk](https://groups.google.com/forum/#!topic/sympy/_PbRL7QNbqk)
-* [2] Harsh Gupta's [GSoC Application](https://github.com/sympy/sympy/wiki/GSoC-2014-Application-Harsh-Gupta%3A-Solvers)
-* [3] [Issue #7482](https://github.com/sympy/sympy/issues/7482) : Implement sets to Boolean and Boolean to set transformations for multidimensional/multivariate sets and Boolean
-* [4] [Issue #6659](https://github.com/sympy/sympy/issues/6659) : solve() is a giant mess
-* [5] [On the Lambert W Function](http://www.apmaths.uwo.ca/~djeffrey/Offprints/W-adv-cm.pdf)
-* [6] [Lambert's W Function in Maple](http://citeseerx.ist.psu.edu/viewdoc/download?doi=10.1.1.33.2556&rep=rep1&type=pdf)
-* [7] [Using the Lambert W Function, a.k.a. ProductLog](http://2000clicks.com/mathhelp/BasicSimplifyingLambertWFunction.aspx)
-* [8] [General Linear Solve](https://github.com/sympy/sympy/pull/2580)
-* [9] [Convert from a system of linear equations to a matrix](https://groups.google.com/forum/#!topic/sympy/Wqs1OhTBexg/discussion)
-* [10] [MathWorks: Convert set of linear equations to matrix form](http://in.mathworks.com/help/symbolic/equationstomatrix.html)
-* [11] [find singularities for any expression @smichr](https://github.com/sympy/sympy/pull/2925)
-* [12] [Complex Interval Arithmetic with some Applications](http://interval.louisiana.edu/Moores_early_papers/Boche_complex.pdf)
-* [13] [Complex interval arithmetic using polar form](http://citeseerx.ist.psu.edu/viewdoc/download?doi=10.1.1.101.9298&rep=rep1&type=pdf)
-* [14] [Implementation of Equation Solvers](https://groups.google.com/forum/#!msg/sympy/42GdMJ9ssyM/swC6bHVunP8J)
-* [15] [Solution of Linear Systems](http://www.mathcs.emory.edu/~haber/math315/chap3.pdf)
-* [16] [LambertW Simplifications](https://github.com/sympy/sympy/issues/5080)
+
+* [1] Harsh Gupta's [GSoC Application](https://github.com/sympy/sympy/wiki/GSoC-2014-Application-Harsh-Gupta%3A-Solvers)
+* [2] Amit Kumar's [[GSoC Application](https://github.com/sympy/sympy/wiki/GSoC-2015-Application-AMiT-Kumar--Solvers-:-Extending-Solveset)
+* [3] [On the Lambert W Function](http://www.apmaths.uwo.ca/~djeffrey/Offprints/W-adv-cm.pdf)
+* [4] [Lambert's W Function in Maple](http://citeseerx.ist.psu.edu/viewdoc/download?
+* [5] [Using the Lambert W Function, a.k.a. ProductLog](http://2000clicks.com/mathhelp/BasicSimplifyingLambertWFunction.aspx)
+* [6] [LambertW Simplifications](https://github.com/sympy/sympy/issues/5080)
+* [7] [Implementation of Equation Solvers](https://groups.google.com/forum/#!msg/sympy/42GdMJ9ssyM/swC6bHVunP8J)
+* [8] [wiki/solvers](https://github.com/sympy/sympy/wiki/solvers)
+* [9]  [Action Plan on solvers](https://github.com/sympy/sympy/pull/2948)
+* [10] [Harsh's blog for GSoC](http://hargup.github.io/categories/sympy.html)
+* [11] [solveset pull request](https://github.com/sympy/sympy/pull/7523)
+* [12] [Amit's blog for GSoC](http://iamit.in/blog/)
+* [13] [Solveset Documentation](https://github.com/sympy/sympy/blob/master/doc/src/modules/solvers/solveset.rst)
+* [14] [issues/10006](https://github.com/sympy/sympy/issues/10006)
+
