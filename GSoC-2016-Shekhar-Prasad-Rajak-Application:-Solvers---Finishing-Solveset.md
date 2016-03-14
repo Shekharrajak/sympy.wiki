@@ -123,8 +123,15 @@ Fixes Real solution for #10688
 
 ## Brief Overview
 
-*SymPy already has a pretty powerful solve function. But it has a lot of major issues.*
-
+Harsh Gupta(GSoC'14) and Amit Kumar(GSoC'15) have implemented most of the things in `Solveset`.I want to continue and   make it fully functional. Basically I want to close https://github.com/sympy/sympy/issues/10006
+My main intention is to implement : 
+1. Non-linear multivariate system
+2. Equations solvable by LambertW (Transcendental equation solver).
+3. nested (trig) expression e.g. issue https://github.com/sympy/sympy/issues/10217 (I tried this here : https://github.com/sympy/sympy/pull/10764)
+4. Equation having Trigonometric Functions using Fu module.
+5. Simplified general solution from `_invert` method for trigonometric expressions.
+6. Integer solution from `solveset` using `diophantine.py`.
+7. Fixing XFAIL testcases, General solution from inverse trigonometric equation, improvement in inequality solver.
 
 # The Plan
 
