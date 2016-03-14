@@ -308,6 +308,7 @@ Also like `solvers` need to implement function solver like :
 ## Execution 
 
 ------------------
+
 ## Timeline
 
 This project may take more time (15+ week),  I am confident that I have the skills and the experience to succesfully complete the project.If something would remains in GSoC then I'll try to complete them after the GSoC. As far as Community bonding is concerned, I have been working with SymPy for around 6 months and active in gitter chat room since August 2015, So I am quite familiar with the Development Workflow and almost know all the methods in `Solveset` and `Solvers` module.
@@ -366,7 +367,8 @@ I have good working experience with sympy and I am familiar with senior develope
 #### Any Plans/Commitment (During GSoC)
 
 * I don't have any specific plan for this summer, so I can spend my full time on this project.
-* I will write my blog, for this GSoC project weekly here : [My blog](http://shekharrajak.github.io/MyBlog/index.html).Right now it is just filled with random text.I created this blog just for the GSoC.
+* I will write my blog, for this GSoC project weekly in my website .
+[My blog template](http://shekharrajak.github.io/MyBlog/index.html).Right now it is just filled with random text.I created this blog just for the GSoC.
 
 
 #### Future Plans (After GSoC)
