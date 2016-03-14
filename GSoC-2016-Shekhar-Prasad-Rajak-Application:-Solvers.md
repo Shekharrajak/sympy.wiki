@@ -107,7 +107,7 @@ Fixes Real solution for #10688
  Fixes #10671 #7914 #9531 #9606 #9824 #10426 #10217 and most of the XFAIL present in test_solveset.
 
 * **(Unmerged)** [PR #10764](https://github.com/sympy/sympy/pull/10764): TODO part of #10733
- Fixes #10671 #7914 #9531 #9606 #9824 #10426 #10217 and most of the XFAIL present in test_solveset.
+ Fixes [#10671](https://github.com/sympy/sympy/issues/10671) [#7914](https://github.com/sympy/sympy/issues/7914) [#9531](https://github.com/sympy/sympy/issues/9531) [#9606](https://github.com/sympy/sympy/issues/9606) [#9824](https://github.com/sympy/sympy/issues/9824) [#10426](https://github.com/sympy/sympy/issues/10426) [#10217](https://github.com/sympy/sympy/issues/10217) and most of the XFAIL present in test_solveset.
 
 
 
