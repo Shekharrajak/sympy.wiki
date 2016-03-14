@@ -362,6 +362,20 @@ def nlinsolve(equations, *symbols):
 ```
  
 
+#### Implement Transcendental Equation solver : tsolveset
+
+Right now we have `tsolve` which works pretty good.
+
+      >>> from sympy.solvers.solvers import _tsolve as tsolve
+      >>> from sympy.abc import x
+      >>> tsolve(3**(2*x + 5) - 4, x)
+      [-5/2 + log(2)/log(3), (-5*log(3)/2 + log(2) + I*pi)/log(3)]
+      >>> tsolve(log(x) + 2*x, x)
+      [LambertW(2)/2]
+
+So instead of this we need a more modular and extensible transcendental equation solver.
+
+
 
 ------------------
 
