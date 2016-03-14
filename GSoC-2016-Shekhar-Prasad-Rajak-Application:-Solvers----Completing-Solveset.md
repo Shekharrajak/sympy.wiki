@@ -315,13 +315,13 @@ Also like `solvers`, need to implement function solver in `solveset` :
 
 ## Execution 
 
-I am sure that during the execution I will get some more ideas,issues, then we need to solve these issues and implement new ideas/method accordingly.
+I am sure that during the execution I will get some more ideas,issues, then we need to solve these issues and implement new ideas/method accordingly.I am dividing my work into 3 phases and each phase is dependent of previous phase(Check timeline).
 
 ### Phase I
 
-#### Implement Non linear system of Equation solver : nlinsolve
+#### 1.1 Implement Non linear system of Equation solver : nlinsolve
 
-Use `solve_poly_system` from `polysys.py`. 
+Use `solve_poly_system` from `polysys.py` to solve non linear multivariate system of equations.
 Pseudo-code representation of the rough structure: 
  
 ```
@@ -361,8 +361,9 @@ def nlinsolve(equations, *symbols):
         # return solution in FiniteSet
 ```
  
+After this add test-cases from old `solver` and some special cases. We can fix other failed cases(if present) separately or add some lines of code to solve them if `solve_poly_system` returns nothing.
 
-#### Implement Transcendental Equation solver : tsolveset
+#### 1.2 Implement Transcendental Equation solver : tsolveset
 
 Right now we have `tsolve` which works pretty good.
 
@@ -383,6 +384,29 @@ for `LambertW` pattern in the equation like `_tsolve` do, then after the proper 
 To improve `_invert` method where `is_Pow` type equations are handled, we have to simplify equation after taking `log` both side then pass again to `_invert` method in a proper way.
 
 
+### Phase 2
+Trigonometric Functions
+
+#### 2.1 Simplified General solution for Trigonometric Equations
+
+First we extract the solutions without `imageset`( means solutions like old solve), then  
+two solution is passed in `genform` at a time and get general function for them.first two itself will be able to generate other terms , if not then pass them in the `genform` method to get another general form.Then change them into imageset and union will be desired solution.
+
+_Psuedo-code: _
+
+```
+         a = Dummy('a', real=True)
+         b = Dummy('b', real=True)
+         n = Dummy('n', real =True)
+         equations = []
+         for i in xrange(0,len(args)):
+             eq = a*(i+1) + b - args[i]
+             equations.append(eq)
+         a, b= list(linsolve(equations,(a,b)))[0]
+         res = simplify(a*n + b)
+```
+
+I have implemented a demo `genform` method in this PR https://github.com/sympy/sympy/pull/10713
 
 
 ------------------
