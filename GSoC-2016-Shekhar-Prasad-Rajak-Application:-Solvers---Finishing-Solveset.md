@@ -20,6 +20,7 @@ I am a 3rd year undergraduate pursuing Bachelor of Technology in **Computer Scie
 I work on **Kali GNU/Linux 2.0** Operating system with vim as my primary text editor, when I code and sublime text editor otherwise. I am very much familiar with git and github. I have good knowledge on Python, C++, C, Java and have good familiarity with web technologies.
 
 # Contributions to SymPy
+
 When I was getting difficulties in solving the equations using Python code,I came to know about Sympy through Amit's blog and joined Sympy gitter chat room in August 2015. Slowly I understood the Sympy modules and codes.My all the merged and unmerged contributions in chronological order:
 
 * **(Closed)** [PR #10215](https://github.com/sympy/sympy/pull/10215) : Added some Usage/examples for srepr and showed how repr different from srepr printing.
@@ -123,13 +124,16 @@ Fixes Real solution for #10688
 
 ## Brief Overview
 
-Harsh Gupta(GSoC'14) and Amit Kumar(GSoC'15) have implemented most of the things in `Solveset`.I want to continue and   make it fully functional. Basically I want to close https://github.com/sympy/sympy/issues/10006
+Harsh Gupta (GSoC'14) and Amit Kumar (GSoC'15) have implemented most of the things in `Solveset`.I want to continue and make it fully functional. Basically I want to close https://github.com/sympy/sympy/issues/10006 .
+
 My main intention is to implement : 
+
 1. Non-linear multivariate system.
 
 2. Equations solvable by LambertW (Transcendental equation solver).
 
-3. nested (trig) expression e.g. issue https://github.com/sympy/sympy/issues/10217 (I tried this here : https://github.com/sympy/sympy/pull/10764)
+3. nested (trig) expression e.g. issue https://github.com/sympy/sympy/issues/10217 .
+(I tried this here : https://github.com/sympy/sympy/pull/10764)
 
 4. Equation having Trigonometric Functions using Fu module.
 
