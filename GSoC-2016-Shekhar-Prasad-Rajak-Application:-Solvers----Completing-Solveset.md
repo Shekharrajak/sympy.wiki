@@ -293,7 +293,15 @@ In this link almost all the examples can't be done using `sympy` master branch.
 Some main feature that can be added is : `minimise`, `maximize` etc.
 Already there is one issue opened https://github.com/sympy/sympy/issues/4173
 
-Also like `solvers` need to implement function solver like : 
+Right now we can't solve system of inequalities.
+
+        x = Symbol('x')
+        system = [Lt(x**2 - 2, 0), Gt(x**2 - 1, 0)]
+       assert solve(system) == \
+          And(Or(And(Lt(-sqrt(2), x), Lt(x, -1)),
+               And(Lt(1, x), Lt(x, sqrt(2)))), Eq(0, 0))
+
+Also like `solvers`, need to implement function solver in `solveset` : 
 
     f, g = map(Function, 'fg')
     fx, gx = f(x), g(x)
