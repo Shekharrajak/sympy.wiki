@@ -208,15 +208,16 @@ I will have my exams 5 may to 15 May, So in this period I can spend 2 hours only
 How do I fit in?
 -----------------
 
-her write
-
+I have good working experience with sympy and I am familiar with senior developers. I'm well familiar with `solverset` code and I'm well aware of the challenges of this project. I am confident that I have the skills and the experience to complete the project successfully.
 
 #### Any Plans/Commitment (During GSoC)
-* If I got selected then I will give full time to my Project.I usually spend my all time with my Laptop in spare time, so I am sure that I can complete my project. 
-* I will write my blog, for this GSoC project weekly here : [My blog](http://shekharrajak.github.io/MyBlog/index.html).Right now it is just filled with random text.I created this blog just for the GSoC(inspired from Amit kumer).
+
+* I will write my blog, for this GSoC project weekly here : [My blog](http://shekharrajak.github.io/MyBlog/index.html).Right now it is just filled with random text.I created this blog just for the GSoC.
+* I don't have any specific plan for this summer, so I can spend my full time on this project.
 
 #### Future Plans (After GSoC)
-* If I stuck some where in implementation I will complete them after the GSoC after getting the solution.I will continue my contribution and active in Sympy gitter chat.
+
+* If I stuck some where in implementation, I will complete them after the GSoC on getting the solution.I will continue my contribution and will be active in Sympy community.
 
 # References
 * [1] Mailing List Discussion: [https://groups.google.com/forum/#!topic/sympy/_PbRL7QNbqk](https://groups.google.com/forum/#!topic/sympy/_PbRL7QNbqk)
