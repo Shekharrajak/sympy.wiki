@@ -160,35 +160,50 @@ My main intention is to implement :
 This project may take more time (15+ week), but I am sure that I can complete this project.If something remains in GSoC then I'll try to complete them after the GSoC. As far as Community bonding is concerned, I have been working with SymPy for around 6 months and active in gitter chat room since August 2015, So I am quite familiar with the Development Workflow and almost know all the methods in `Solveset` and `Solvers` module.
 I will have my exams 5 may to 15 May, So in this period I can spend 2 hours only.Thereafter I will be able to spend my full time on this project till August.
 
-#### Community Bonding Period Week 1,2,3 [ 22 aprial - 14 may]
+#### Community Bonding Period Week 1,2,3 (exams time) [ 22 aprial - 14 may]
 
 *  Implement Non linear multivariate equation system using `solve_poly_system` in `polysys.py`.
 *  Add a method that will handle the multivariate equation system.
-*  Submitting PR/commits in each 3-4 days and make required changes.
+*  Submit PR/commits in each 3-4 days and make required changes.
 
-#### Week 2
-* S
-#### Week 3 & 4
-* I
+#### Week 4,5 [ 15 may - 28 may]
 
-#### Week 5 & 6
-Work on 
-*
+*  Rewrtie `_tsolve` for `solveset` to solve Transcendental equations using `bivariate.py`.
+*  Write test-cases and fix other types of equations.
+*  Submit PR/commits in each 3-4 days and make required changes.
+ 
+#### Week 6, 7 [ 29 may - 11 june]
 
-#### Week 7 & 8
+*  Implement non linear equation system solver use substitution, quardic formula methods and old solver methods.
+*  Write test-case and fix other types of bugs.
+*  Submit PR/commits in each 3-4 days and make required changes.
 
+#### Week 8,9 [ 12 june - 25 june]
 
-#### Week 9
+*  Simplified general form solution for trigonometric equations.
+*  General solution for hyperbolic Functions.
+*  General solution for inverse trigonometric equation.
+*  Add test-case and submit PR
 
+#### Week 10 & 11 [ 26 june - 9 july]
 
-#### Week 10 & 11
-* 
-#### Week 12
-*
+*  Implement trigonometric equation solver.
+*  Write test-case and fix internal bugs.
+*  Implement trigonometric equation system solver, add testcase.
+*  Submit PR/commits in each 3-4 days and make required changes.
 
+#### Week 12, 13, 14 [ 10 july - 31 july]
 
-#### Week 13
-* 
+*  Integer solution from `Solveset` using `diophantine.py` .
+*  Make required changes and add methods to make solution in Sympy sets.
+*  Add test-case and submit PR.
+
+#### Week 15, 16, 17 [ 1 August - 23 August]
+
+*  Finishing above works if it is remaining.
+*  Improve inequality solver , work on ODE, to make it more simpler.
+*  Replace all internal `solve()` calls with `solveset()`
+*  Work on `imageset` to get answer for particular value of `n` in `solveset`.
 
 How do I fit in?
 -----------------
