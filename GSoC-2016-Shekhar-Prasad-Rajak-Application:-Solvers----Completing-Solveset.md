@@ -19,6 +19,8 @@ I am a 3rd year undergraduate pursuing Bachelor of Technology in **Computer Scie
 ## Programming Details
 I work on **Kali GNU/Linux 2.0** Operating system with vim as my primary text editor, when I code and sublime text editor otherwise. I am very much familiar with git and github. I have good knowledge on Python, C++, C, Java and have good familiarity with web technologies.
 
+--------------------------
+
 # Contributions to SymPy
 
 When I was getting difficulties in solving the equations using Python code,I came to know about Sympy through Amit's blog and joined Sympy gitter chat room in August 2015. Slowly I understood the Sympy modules and codes.My all the merged and unmerged contributions in chronological order:
@@ -119,6 +121,8 @@ Fixes Real solution for #10688
 * [Issue #10568](https://github.com/sympy/sympy/issues/10568) : linsolve Returns EmptySet() if equation is not simplified.
 
 * [Issue #10688](https://github.com/sympy/sympy/issues/10688) : Not able to solve some `const**(symbol)` type equation.
+
+--------------------------
 
 # The Project
 
@@ -441,9 +445,47 @@ We can implement more things into `diophantine` like `FiniteSet`, `ImageSet`, `P
 
 #### 3.2 System of Inequalities
 
+Old `solver` can solve System of inequalities using `reduce_inequalities` method defined in inequalities.py`.
+But we can pass only one equation in `solveset` we need a method `ineq_solve` (say).
+Pseudo code : 
 
-#### 3.3 General solution for inverse trigonometric fucntions
+```
 
+def ineq_solve( ineq, symbols):
+	from sympy.solvers.inequalities import reduce_inequalities
+
+	if not ineq:
+        return []
+
+    for i, fi in enumerate(ineq):
+    	if isinstance(fi, (bool, BooleanAtom)) or fi.is_Relational:
+            soln = reduce_inequalities(ineq, symbols=symbols)
+
+    if soln is None:
+    	# print condition set
+    else:
+    	# use piecewise or imageset accordingly and return.
+
+```
+
+#### 3.3 General solution for inverse trigonometric functions
+
+`_invert` method is able to return the inverse solution in general form, follow its method and implement it.
+We can add test cases from this link http://mathsfirst.massey.ac.nz/Trig/example2.htm
+
+From the master branch here is what we get right now : 
+```
+>>> acos(S(1)/2)
+pi/3
+>>> asin(-S(1)/2)
+-pi/6
+```
+
+#### 3.4 Others 
+
+* Generally we use `y'` to represent the `(d/dx)(y(x))` . So why not convert `y'` to `y.diff(x,2)` where `y` is function of `x`. and then do further execution.
+
+*  If we don't want solution in `imageset` and want answer for particular value of `n` then we should have a helping method on which we pass value of `n` and then substitute value in lambda and return.(This may be helpful in replacement of internal `solver`)
 
 
 ------------------
@@ -498,27 +540,31 @@ I will have my exams 5 may to 15 May, So in this period I can spend 2 hours only
 *  Replace all internal `solve()` calls with `solveset()`
 *  Work on `imageset` to get answer for particular value of `n` in `solveset`.
 
+----------------
 How do I fit in?
 -----------------
 
 I have good working experience with sympy and I am familiar with senior developers. I'm well familiar with `solverset` code and I'm well aware of the challenges of this project. I am confident that I have the skills and the experience to complete the project successfully.
 
+-------------------------
 #### Any Plans/Commitment (During GSoC)
 
 * I don't have any specific plan for this summer, so I can spend my full time on this project.
 * I will write my blog, for this GSoC project weekly in my website .
 [My blog template](http://shekharrajak.github.io/MyBlog/index.html).Right now it is just filled with random text.I created this blog just for the GSoC.
 
-
+------------------------
 #### Future Plans (After GSoC)
 
 * If I stuck some where in implementation, I will complete them after the GSoC on getting the solution.I will continue my contribution and will be active in Sympy community.
 
+--------------------
 ##  Previous discussions
 
 * https://groups.google.com/forum/#!topic/sympy/XhgBx2bVFaA
 * https://github.com/sympy/sympy/wiki/Solveset-and-Solver-Discussion
 
+--------------------
 # References
 
 * [1] Harsh Gupta's [GSoC Application](https://github.com/sympy/sympy/wiki/GSoC-2014-Application-Harsh-Gupta%3A-Solvers)
