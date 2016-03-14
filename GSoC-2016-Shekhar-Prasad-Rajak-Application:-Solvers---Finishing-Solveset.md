@@ -17,12 +17,10 @@
 I am a 3rd year undergraduate pursuing Bachelor of Technology in **Computer Science and Engineering** at National Institute of Technology, Waranagal, India. I love Mathematics, I like the logic in it, and that if you understood what you were doing you never had to remember anything you could always work things out just using your brain.
 
 ## Programming Details
-I work on Kali GNU/Linux 2.0 Operating system with vim as my primary text editor, when I code and sublime text editor otherwise. I am very much familiar with git and github. I have good knowledge on Python, C++, C, Java and have good familiarity with web technologies.
-
-I challenges in solving equations.So I am interested in sympy solver module.
+I work on **Kali GNU/Linux 2.0** Operating system with vim as my primary text editor, when I code and sublime text editor otherwise. I am very much familiar with git and github. I have good knowledge on Python, C++, C, Java and have good familiarity with web technologies.
 
 # Contributions to SymPy
-When I was getting difficulties in solving the equations using Python code,I came to know about Sympy through Amit's blog and joined Sympy gitter chat room in August 2015.Whenever someone discuss something in gitter chat room I tried to learn and give answer whatever I know. Slowly I understood the Sympy modules.My all the merged and unmerged contributions in chronological order:
+When I was getting difficulties in solving the equations using Python code,I came to know about Sympy through Amit's blog and joined Sympy gitter chat room in August 2015. Slowly I understood the Sympy modules and codes.My all the merged and unmerged contributions in chronological order:
 
 * **(Closed)** [PR #10215](https://github.com/sympy/sympy/pull/10215) : Added some Usage/examples for srepr and showed how repr different from srepr printing.
 
@@ -104,11 +102,10 @@ Fixes Real solution for #10688
 * **(Unmerged)** [PR #10713](https://github.com/sympy/sympy/pull/10713): proposing a method to get general form for list of args.
 
 * **(Unmerged)** [PR #10733](https://github.com/sympy/sympy/pull/10733): Rewriting #10552 and #10482 with extensions.
- Fixes #10671 #7914 #9531 #9606 #9824 #10426 #10217 and most of the XFAIL present in test_solveset.
-
-* **(Unmerged)** [PR #10764](https://github.com/sympy/sympy/pull/10764): TODO part of #10733
  Fixes [#10671](https://github.com/sympy/sympy/issues/10671) [#7914](https://github.com/sympy/sympy/issues/7914) [#9531](https://github.com/sympy/sympy/issues/9531) [#9606](https://github.com/sympy/sympy/issues/9606) [#9824](https://github.com/sympy/sympy/issues/9824) [#10426](https://github.com/sympy/sympy/issues/10426) [#10217](https://github.com/sympy/sympy/issues/10217) and most of the XFAIL present in test_solveset.
 
+* **(Unmerged)** [PR #10764](https://github.com/sympy/sympy/pull/10764): TODO part of #10733
+ Fixes [#10671](https://github.com/sympy/sympy/issues/10671) [#7914](https://github.com/sympy/sympy/issues/7914) 
 
 
 ### Bugs/issues reported:
