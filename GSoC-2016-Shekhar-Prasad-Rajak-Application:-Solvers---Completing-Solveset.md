@@ -210,13 +210,13 @@ but this should be `imageset(Lambda(n, n*pi), S.Integers)`
 I opened a PR https://github.com/sympy/sympy/pull/10552 which gives simplified answer for this simple equation, but not for all.It passes [testcase](https://github.com/sympy/sympy/pull/10552/files#diff-85baa04bbf4e1dfd9128782738e45424R736) .If we add above steps then it can returns simplified solution for all.
 
 
-#### 3. Non linear Multivariate System of Equations & Multivariate Equations:
+#### 3. Non linear Multivariate System of Equations & Multivariate, Transcendental Equations:
 
 ##### I simple non linear system 
 
 I found that one of the good way may be substitution method (for [simple cases](http://www.purplemath.com/modules/syseqgen5.htm) ) and Using the Quadratic Formula ( some [complicated cases](http://www.purplemath.com/modules/syseqgen6.htm) ). `solver` use these methods for most of the cases.
 
-##### II Multivariate Equation system
+##### II Multivariate System of Equations
 
 `solve_poly_system` method is used to solve multivariate system of equations, which is returning solution very accurately. I didn't find any issue on it.So to implement this in `solveset` we need a proper method that can handle multivariate system of equations using `polysys.py` where polynomial system of equations is handled in old `solver`.
 
@@ -227,10 +227,32 @@ does a very good job in solving a large space of transcendental equations.After 
 the problem lies in the fact that it's very messy and not very extensible. It is 
 difficult to add solving of more class of transcendental equations, so it's very
 important to write a more modular and extensible transcendental equation
-solver. _tsolve also uses bivariate.py for most of the processing, though
-you can note that there aren't many direct calls to solve() in the bivariate.py
-except one or two, So it would be great if we could directly use (call) bivariate.py for
-writing transcendental equation solver in solveset.
+solver. `_tsolve` also uses `bivariate.py` for most of the processing, though
+you can note that there aren't many direct calls to `solve()` in the `bivariate.py`
+except one or two, So it would be great if we could directly call `bivariate.py` methods for
+writing transcendental equation solver in `solveset`.
+
+#### 4.  Integer solution of a linear equation having two variables
+
+Right now 
+
+      >>> print solveset(172*x + 20*y -1000,x, S.Integers)
+      Intersection(Integers(), {-5*y/43 + 250/43})
+      >>> print solve(172*x + 20*y -1000)
+      [{x: -5*y/43 + 250/43}]
+
+`solve` returns correct answer,as it is build for this answer. But if we want to get solution for `S.Integers` then need togo for `solveset`.
+Integer solution is ` x = 8 + 22t` and `y = -1 - 5t`
+`solveset` is defined to solve only for single variable, need extension here, so that we get solution for multiple variable also like `solve`. one good example is 
+https://github.com/sympy/sympy/pull/1790
+    
+        >>> solve(x**y - 1)
+        [{x: 1}, {y: 0}]
+
+
+and then implement _ Diophantine equation_ algorithm to solve `ax + by = c` for integer solution of `x`,`y`.
+`Diophantine` is implemented in `diophantine.py` but not connected with solveset.
+To connect them; `solveset` must be able to pass more than 1 variable for solution.Otherwise whenever there is `S.Integers` then call to `diophantine.py` methods according to the equation then retrurn answer in `solveset` format using `FiniteSet`, `ImageSet` accordingly.
 
 
 -----------------
