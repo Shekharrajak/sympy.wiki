@@ -14,7 +14,7 @@
 **Timezone** :  IST (UTC +5:30)
 
 ## Personal Background
-I am a 3rd year undergraduate pursuing Bachelor of Technology in **Computer Science and Engineering** at National Institute of Technology, Waranagal, India. I love Mathematics, I like the logic in it, and that if you understood what you were doing you never had to remember anything you could always work things out just using your brain.
+I am a 3rd year undergraduate pursuing Bachelor of Technology in **Computer Science and Engineering** at National Institute of Technology, Warangal, India. I love Mathematics, I like the logic in it, and that if you understood what you were doing you never had to remember anything you could always work things out just using your brain.
 
 ## Programming Details
 I work on **Kali GNU/Linux 2.0** Operating system with vim as my primary text editor, when I code and sublime text editor otherwise. I am very much familiar with git and github. I have good knowledge on Python, C++, C, Java and have good familiarity with web technologies.
@@ -23,52 +23,52 @@ I work on **Kali GNU/Linux 2.0** Operating system with vim as my primary text ed
 
 # Contributions to SymPy
 
-When I was getting difficulties in solving the equations using Python code,I came to know about Sympy through Amit's blog and joined Sympy gitter chat room in August 2015. Slowly I understood the Sympy modules and codes.My all the merged and unmerged contributions in chronological order:
+When I was getting difficulties in solving the equations using Python code,I came to know about `Sympy` through Amit's blog and joined `Sympy` gitter chat room in August 2015. Slowly I understood the `Sympy` modules and codes.My all the merged and unmerged contributions in chronological order:
 
-* **(Closed)** [PR #10215](https://github.com/sympy/sympy/pull/10215) : Added some Usage/examples for srepr and showed how repr different from srepr printing.
+* **(Closed)** [PR #10215](https://github.com/sympy/sympy/pull/10215) : Added some Usage/examples for `srepr` and showed how `repr` different from `srepr` printing.
 
-* **(Merged)** [PR #10311](https://github.com/sympy/sympy/pull/10311) : Added more projects using Sympy in docs.
+* **(Merged)** [PR #10311](https://github.com/sympy/sympy/pull/10311) : Added more projects using `Sympy` in docs.
 
-* **(Unmerged)** [PR #10312](https://github.com/sympy/sympy/pull/10312) : PR #10215 extended Usage/examples for srepr. 
+* **(Unmerged)** [PR #10312](https://github.com/sympy/sympy/pull/10312) : [PR #10215](https://github.com/sympy/sympy/pull/10215) extended and added more usage/examples for `srepr`. 
 
 * **(Unmerged)** [PR #10314](https://github.com/sympy/sympy/pull/10314) : Dot printing examples and usage.
 
-* **(Unmerged)** [PR #10319](https://github.com/sympy/sympy/pull/10319) : Addition of namespaces,namespaces_default,translation for scipy in lambdify.py
+* **(Unmerged)** [PR #10319](https://github.com/sympy/sympy/pull/10319) : Addition of namespaces,namespaces_default,translation for `scipy` in `lambdify.py`
 
-* **(Unmerged)** [PR #10330](https://github.com/sympy/sympy/pull/10330) : removal of guide.rst
+* **(Unmerged)** [PR #10330](https://github.com/sympy/sympy/pull/10330) : removal of `guide.rst`
 
-* **(Merged)** [PR #10333](https://github.com/sympy/sympy/pull/10333) : better comment at sympy/interactive/tests/test_print_builtin_option()
+* **(Merged)** [PR #10333](https://github.com/sympy/sympy/pull/10333) : better comment at `sympy/interactive/tests/test_print_builtin_option()`
 
-* **(Unmerged)** [PR #10370](https://github.com/sympy/sympy/pull/10370) : math.fabs() converts its argument to float if it can (if it can't, it throws an exception). It then takes the absolute value, and returns the result as a float.
-Fixes #9474
+* **(Unmerged)** [PR #10370](https://github.com/sympy/sympy/pull/10370) : `math.fabs()` converts its argument to float if it can (if it can't, it throws an exception). It then takes the absolute value, and returns the result as a float.
+Fixes [#9474](https://github.com/sympy/sympy/issues/9474)
 
-* **(Unmerged)** [PR #10385](https://github.com/sympy/sympy/pull/10385) :Sympy treated symbols having zero= True assumption as nonnegative & nonpositive & real.But Sympydidn't know; that is 0.It was not defined anywhere in Sympy. Previously line x = Symbol('x' ,zero=True) , x was treated as symbol only, during execution and didn't took its value. tried to fix #8167
+* **(Unmerged)** [PR #10385](https://github.com/sympy/sympy/pull/10385) : `Sympy` treated symbols having `zero = True` assumption as non-negative & non-positive & real.But `Sympy` don't know; that is `0`.It was not defined anywhere in` Sympy`. Previously line `x = Symbol('x' ,zero=True) `, `x` was treated as symbol only, during execution and didn't took its value. tried to fix [#8167](https://github.com/sympy/sympy/issues/8167)
 
-* **(Closed)** [PR #10407](https://github.com/sympy/sympy/pull/10407) : In NumPy amin is defined as 
-numpy.amin(a, axis=None, out=None, keepdims=False)
-So if we use Min and Numpy is installed in the system. Then
-SymPy use NumPy for lambdify method.
+* **(Closed)** [PR #10407](https://github.com/sympy/sympy/pull/10407) : In `NumPy` `amin` is defined as 
+`numpy.amin(a, axis=None, out=None, keepdims=False)`
+So if we use `Min` and `Numpy` is installed in the system. Then
+`SymPy` use `NumPy` for `lambdify` method.
 So when we pass 
-l(1, 2, 3)
-Then it takes a =1 ,axis=2,out=3
+`l(1, 2, 3)`
+Then it takes` a =1 ,axis=2,out=3`
 where a is list of numbers for which we want minimum.
-Sympy mapping with NumPy amin is not correct.
+`Sympy` mapping with `NumPy` `amin` is not correct.
 
-* **(Unmerged)** [PR #10444](https://github.com/sympy/sympy/pull/10444) : integration of summation type expressions.
-Fixes #7827
+* **(Unmerged)** [PR #10444](https://github.com/sympy/sympy/pull/10444) : Integration of summation type expressions.
+Fixes [#7827](https://github.com/sympy/sympy/issues/7827)
 
-* **(Unmerged)** [PR #10460](https://github.com/sympy/sympy/pull/10460) : solveset is now able to solve XFAIL test_issue_failing_pow. `assert solveset(x**(S(3)/2) + 4, x, S.Reals) == S.EmptySet`
+* **(Unmerged)** [PR #10460](https://github.com/sympy/sympy/pull/10460) : `solveset` is now able to solve XFAIL test_issue_failing_pow. `assert solveset(x**(S(3)/2) + 4, x, S.Reals) == S.EmptySet`
 
 * **(Closed)** [PR #10482](https://github.com/sympy/sympy/pull/10482) : This is able to give solutions in reduced and known easy form in many cases. 
-Fixes #9824 #10426
+Fixes [#9824](https://github.com/sympy/sympy/issues/9824) [#10426](https://github.com/sympy/sympy/issues/10426)
 
-* **(Unmerged)** [PR #10494](https://github.com/sympy/sympy/pull/10494): Few lines added in docs for singleton, S
+* **(Unmerged)** [PR #10494](https://github.com/sympy/sympy/pull/10494): Few lines added in docs for `singleton`, `S`
 
 * **(Unmerged)** [PR #10502](https://github.com/sympy/sympy/pull/10502): Needed a  [list](https://github.com/sympy/sympy/pull/10502/files#diff-e2a46e260ac6a40415353a416f21fd4fR1349) which stores about if particular `cond` solution is added or not.Otherwise it may not add result , like previously if `cond` solution is not added but still [if condition](https://github.com/sympy/sympy/pull/10502/files#diff-e2a46e260ac6a40415353a416f21fd4fR1368) true(for this particular issue's testcase) and then it will mark `matches_other_piece = True` so this solution couldn't be add into [result](https://github.com/sympy/sympy/pull/10502/files#diff-e2a46e260ac6a40415353a416f21fd4fR1377) 
- Fixes #10122
+ Fixes [#10122](https://github.com/sympy/sympy/issues/10122)
 
 * **(Unmerged)** [PR #10542](https://github.com/sympy/sympy/pull/10542): Need to pass if integral have symbolic upper and lower bound.
-Fixes : #10434
+Fixes : [#10434](https://github.com/sympy/sympy/issues/10434)
 
 * **(Unmerged)** [PR #10547](https://github.com/sympy/sympy/pull/10547): Problem was solveset was assuming that condition symbol is same as symbol for which it is finding solution. so there was problem when condition doesn't contains the solution symbol.
 Now is storing the symbols of condition and defining the interval accordingly for all the symbols.
@@ -383,7 +383,7 @@ So instead of this we need a more modular and extensible transcendental equation
 are usually taken care by `_invert` and last else statement of `-solveset`. But `_invert` is not able to return 
 symbol in `lhs`.
 One thing we can do is improve `_invert` method where `is_Pow` type equations are handled and at last check
-for `LambertW` pattern in the equation like `_tsolve` do, then after the proper simplification call `_solve_lambert`, which is defined in `bivariate.py` . So in this way we can add get solution in `LambertW`.
+for `LambertW` pattern in the equation like `_tsolve` do, then after the proper simplification call `_solve_lambert`, which is defined in `bivariate.py` . So in this way we can get solution in `LambertW`.
 
 To improve `_invert` method where `is_Pow` type equations are handled, we have to simplify equation after taking `log` both side then pass again to `_invert` method in a proper way.
 
