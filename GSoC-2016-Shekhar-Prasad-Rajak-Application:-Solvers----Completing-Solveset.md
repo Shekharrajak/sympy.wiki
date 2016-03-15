@@ -585,3 +585,4 @@ I have good working experience with sympy and I am familiar with senior develope
 * [15] [MinimizationAndMaximization](https://reference.wolfram.com/language/tutorial/MinimizationAndMaximization.html)
 * [16] [factorize-the-polynomial](http://math.stackexchange.com/questions/543991/factorize-the-polynomial-x3y3z3-3xyz/544042#544042)
 * [17] [Diophantine_equation](https://en.wikipedia.org/wiki/Diophantine_equation)
+* [18] [List_of_trigonometric_identities](https://en.wikipedia.org/wiki/List_of_trigonometric_identities)
