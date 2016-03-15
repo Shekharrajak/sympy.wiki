@@ -70,14 +70,14 @@ Fixes [#9824](https://github.com/sympy/sympy/issues/9824) [#10426](https://githu
 * **(Unmerged)** [PR #10542](https://github.com/sympy/sympy/pull/10542): Need to pass if integral have symbolic upper and lower bound.
 Fixes : [#10434](https://github.com/sympy/sympy/issues/10434)
 
-* **(Unmerged)** [PR #10547](https://github.com/sympy/sympy/pull/10547): Problem was solveset was assuming that condition symbol is same as symbol for which it is finding solution. so there was problem when condition doesn't contains the solution symbol.
+* **(Unmerged)** [PR #10547](https://github.com/sympy/sympy/pull/10547): Problem was `solveset` was assuming that condition symbol is same as symbol for which it is finding solution. so there was problem when condition doesn't contains the solution symbol.
 Now is storing the symbols of condition and defining the interval accordingly for all the symbols.
-Fixes : #10534
+Fixes : [#10534](https://github.com/sympy/sympy/issues/10534)
 
 * **(Unmerged)** [PR #10550](https://github.com/sympy/sympy/pull/10550): solveset_real need to check symbol in piecewise-condition.Expression with multiple abs ,having Piecewise solution as 0.
-Fixes :  #10122 and #10534
+Fixes :  [#10122](https://github.com/sympy/sympy/issues/10122) and [#10534](https://github.com/sympy/sympy/issues/10534)
 
-* **(Closed)** [PR #10552](https://github.com/sympy/sympy/pull/10552): solveset hyperbolic Functions.
+* **(Closed)** [PR #10552](https://github.com/sympy/sympy/pull/10552): `solveset` hyperbolic Functions.
 ```
 # complex solution
 >>> solveset(sinh(x))
@@ -87,20 +87,20 @@ Fixes :  #10122 and #10534
 {0}
 
 ```
-Fixes #9531 , #9824 , #10426 #7914 and #9606
+Fixes [#9531](https://github.com/sympy/sympy/issues/9531) , [#9824](https://github.com/sympy/sympy/issues/9824) , [#10426](https://github.com/sympy/sympy/issues/10426) [#7914](https://github.com/sympy/sympy/issues/7914) and [#9606](https://github.com/sympy/sympy/issues/9606)
 
 * **(Unmerged)** [PR #10575](https://github.com/sympy/sympy/pull/10575): linsolve now able to solve unsimplified equations having const variable.
-Fixes :  #10568 One testcase 
+Fixes :  [#10568](https://github.com/sympy/sympy/issues/10568) One testcase 
 
 * **(Unmerged)** [PR #10579](https://github.com/sympy/sympy/pull/10579): modified domain range if denominator is zero.
-Fixes : Fixes #8715
+Fixes : Fixes [#8715](https://github.com/sympy/sympy/issues/8715)
 
 * **(Merged)** [PR #10622](https://github.com/sympy/sympy/pull/10622): Decompogen checking whether function contains `symbol` or not.
 
 * **(Unmerged)** [PR #10649](https://github.com/sympy/sympy/pull/10649): replacing solver in some module.
 
 * **(Unmerged)** [PR #10689](https://github.com/sympy/sympy/pull/10689): Real solution for some `const**(symbol)` type equation.
-Fixes Real solution for #10688 
+Fixes Real solution for [#10688](https://github.com/sympy/sympy/issues/10688) 
 
 * **(Unmerged)** [PR #10713](https://github.com/sympy/sympy/pull/10713): proposing a method to get general form for list of args.
 
@@ -108,17 +108,17 @@ Fixes Real solution for #10688
  Fixes [#10671](https://github.com/sympy/sympy/issues/10671) [#7914](https://github.com/sympy/sympy/issues/7914) [#9531](https://github.com/sympy/sympy/issues/9531) [#9606](https://github.com/sympy/sympy/issues/9606) [#9824](https://github.com/sympy/sympy/issues/9824) [#10426](https://github.com/sympy/sympy/issues/10426) [#10217](https://github.com/sympy/sympy/issues/10217) and most of the XFAIL present in test_solveset.
 
 * **(Unmerged)** [PR #10764](https://github.com/sympy/sympy/pull/10764): TODO part of #10733
- Fixes [#10671](https://github.com/sympy/sympy/issues/10671) [#7914](https://github.com/sympy/sympy/issues/7914) 
+ Fixes XFAIL test-cases and [#7914](https://github.com/sympy/sympy/issues/7914) 
 
 
 ### Bugs/issues reported:
-* [Issue #10033](https://github.com/sympy/sympy/issues/10033) : wrong answer by Inequality solver.
+* [Issue #10033](https://github.com/sympy/sympy/issues/10033) : Wrong answer by Inequality solver.
 
 * [Issue #10313](https://github.com/sympy/sympy/issues/10313) :Need good description about Dot printing.
 
-* [Issue #10453](https://github.com/sympy/sympy/issues/10453) : integrate return wrong answer (inverse trigonometric functions).
+* [Issue #10453](https://github.com/sympy/sympy/issues/10453) : Integrate return wrong answer (inverse trigonometric functions).
 
-* [Issue #10568](https://github.com/sympy/sympy/issues/10568) : linsolve Returns EmptySet() if equation is not simplified.
+* [Issue #10568](https://github.com/sympy/sympy/issues/10568) : `linsolve` Returns `EmptySet()` if equation is not simplified.
 
 * [Issue #10688](https://github.com/sympy/sympy/issues/10688) : Not able to solve some `const**(symbol)` type equation.
 
