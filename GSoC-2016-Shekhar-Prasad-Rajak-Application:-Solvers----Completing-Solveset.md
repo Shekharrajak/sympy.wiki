@@ -14,9 +14,11 @@
 **Timezone** :  IST (UTC +5:30)
 
 ## Personal Background
+
 I am a 3rd year undergraduate pursuing Bachelor of Technology in **Computer Science and Engineering** at National Institute of Technology, Warangal, India. I love Mathematics, I like the logic in it, and that if you understood what you were doing you never had to remember anything you could always work things out just using your brain.
 
 ## Programming Details
+
 I work on **Kali GNU/Linux 2.0** Operating system with vim as my primary text editor, when I code and sublime text editor otherwise. I am very much familiar with git and github. I have good knowledge on Python, C++, C, Java and have good familiarity with web technologies.
 
 --------------------------
@@ -128,7 +130,7 @@ Fixes Real solution for [#10688](https://github.com/sympy/sympy/issues/10688)
 
 ## Brief Overview
 
-Harsh Gupta (GSoC'14) and Amit Kumar (GSoC'15) have implemented most of the things in `Solveset`.I want to continue and make it fully functional. Basically I want to close https://github.com/sympy/sympy/issues/10006 .
+Harsh Gupta (GSoC'14)[1] and Amit Kumar (GSoC'15)[2] have implemented most of the things in `Solveset`.I want to continue and make it fully functional. Basically I want to close [#10006](https://github.com/sympy/sympy/issues/10006) .
 
 My main intention is to implement : 
 
@@ -136,8 +138,8 @@ My main intention is to implement :
 
 2. Equations solvable by LambertW (Transcendental equation solver).
 
-3. nested (trig) expression e.g. issue https://github.com/sympy/sympy/issues/10217 .
-(I tried this here : https://github.com/sympy/sympy/pull/10764)
+3. nested (trig) expression e.g. issue[#10217](https://github.com/sympy/sympy/issues/10217) .
+(I tried this here : [#10764](https://github.com/sympy/sympy/pull/10764) )
 
 4. Equation having Trigonometric Functions using Fu module.
 
@@ -145,13 +147,13 @@ My main intention is to implement :
 
 6. Integer solution from `solveset` using `diophantine.py`.
 
-7. Fixing XFAIL testcases, General solution from inverse trigonometric equation, improvement in inequality solver.
+7. Fixing XFAIL test-cases, General solution from inverse trigonometric equation, improvement in inequality solver.
 
 # The Plan
 
 #### 1. Trigonometric Equation Solver : 
 
-Right now solveset can't handle this : `solveset(sin(2*x) - cos(2*x) -1,x)`, I tried to solve some XFAIL testcases in this PR https://github.com/sympy/sympy/issues/10733  so this returns : 
+Right now `solveset` can't handle this : `solveset(sin(2*x) - cos(2*x) -1,x)`, I tried to solve some XFAIL test-cases in this [PR #10733](https://github.com/sympy/sympy/issues/10733)  so this returns : 
 ```
 >>> solveset(sin(2*x) - cos(2*x) -1, x, S.Reals)
 ⎧      π        ⎫   ⎧      π        ⎫
@@ -169,9 +171,9 @@ then by `expand(trig = true)` we can get :
 `s**3 + 4*(c**3) - 3*c =0  #(cos(3*x) expand)`
 Similar things can be applied for hyperbolic functions.Using `fu` module, `rewrite` and `trigsimp` we can simplify the equations.
 
-Another case is when equation have nested Trigonometric functions. something like https://github.com/sympy/sympy/issues/10217
+Another case is when equation have nested Trigonometric functions. something like [#10217](https://github.com/sympy/sympy/issues/10217)
 One example is `solveset(sin(3*x)-1,x, S.Reals)` from the master branch `NotImplementedError:`
-I fix these types of issues here : https://github.com/sympy/sympy/pull/10764  https://github.com/sympy/sympy/pull/10733
+I fix these types of issues here : [#10764](https://github.com/sympy/sympy/pull/10764)  and [#10733](https://github.com/sympy/sympy/pull/10733)
 
 There are many more [trigonometric identities](https://en.wikipedia.org/wiki/List_of_trigonometric_identities)like
 
@@ -202,7 +204,7 @@ One way of approaching a sequence like this is this:
 * Since a linear function will work fit  `a*n+b`, where  `a`  and  `b`  are arbitrary constants. To do this, set: `pi/6=a+b` (using the first term) and `pi/2=2*a+b` (using the second term), then solve for  `a`  and  `b` . Now you have a function that should represent all of the terms.
 
 So actually we need a method that can make general from from the given terms.
-Some part of above steps,I tried to implement here : https://github.com/sympy/sympy/pull/10713
+Some part of above steps,I tried to implement here : [#10713](https://github.com/sympy/sympy/pull/10713)
 
 Right now `Sympy` 
 
@@ -243,7 +245,7 @@ So if there is any problem in solving any polynomial multivariate equation syste
       [LambertW(2)/2]
 
 The first one would be solved by decomposing with y = x**a , we need to use `decompogen` method implemented last year 
-https://github.com/sympy/sympy/pull/9831 to solve these types of equations.
+[#9831](https://github.com/sympy/sympy/pull/9831) to solve these types of equations.
 For the second one I think there’s just a bunch of `lambertw` code in solve that needs to be translated to solveset.
 Some more examples are : 
 
@@ -273,8 +275,7 @@ Right now
 
 `solve` returns correct answer,as it is build for this answer. But if we want to get solution for `S.Integers` then need togo for `solveset`.
 Integer solution is ` x = 8 + 22t` and `y = -1 - 5t`
-`solveset` is defined to solve only for single variable, need extension here, so that we get solution for multiple variable also like `solve`. one good example is 
-https://github.com/sympy/sympy/pull/1790
+`solveset` is defined to solve only for single variable, need extension here, so that we get solution for multiple variable also like `solve`. one good example is [#1790](https://github.com/sympy/sympy/pull/1790)
     
         >>> solve(x**y - 1)
         [{x: 1}, {y: 0}]
@@ -295,7 +296,7 @@ To connect them; `solveset` must be able to pass more than 1 variable for soluti
 I found this example here : http://www.cantab.net/users/henry.liu/inequalities.pdf
 In this link almost all the examples can't be done using `sympy` master branch.
 Some main feature that can be added is : `minimise`, `maximize` etc.
-Already there is one issue opened https://github.com/sympy/sympy/issues/4173
+Already there is one issue opened [#4173](https://github.com/sympy/sympy/issues/4173)
 
 Right now we can't solve system of inequalities.
 
@@ -410,7 +411,7 @@ _Psuedo-code: _
          res = simplify(a*n + b)
 ```
 
-I have implemented a demo `genform` method in this PR https://github.com/sympy/sympy/pull/10713
+I have implemented a demo `genform` method in this PR [#10713](https://github.com/sympy/sympy/pull/10713)
 
 #### 2.2 Trigonometric Equation and System of Equations solver
 
@@ -492,45 +493,45 @@ pi/3
 
 ## Timeline
 
-This project may take more time (15+ week),  I am confident that I have the skills and the experience to succesfully complete the project.If something would remains in GSoC then I'll try to complete them after the GSoC. As far as Community bonding is concerned, I have been working with SymPy for around 6 months and active in gitter chat room since August 2015, So I am quite familiar with the Development Workflow and almost know all the methods in `Solveset` and `Solvers` module.
+This project may take more time (15+ week),  I am confident that I have the skills and the experience to successfully complete the project.If something would remains in GSoC then I'll try to complete them after the GSoC. As far as Community bonding is concerned, I have been working with `SymPy` for around 6 months and active in gitter chat room since August 2015, So I am quite familiar with the Development Workflow and almost know all the methods in `Solveset` and `Solvers` module.
 I will have my exams 5 may to 15 May, So in this period I can spend 2 hours only.Thereafter I will be able to spend my full time on this project till August.
 
-#### Community Bonding Period Week 1,2,3 (exams time) [ 22 aprial - 14 may]
+#### Community Bonding Period Week 1,2,3 (exams time) [ 22 April - 14 May]
 
 *  Implement Non linear multivariate equation system using `solve_poly_system` in `polysys.py`.
 *  Add a method that will handle the multivariate equation system.
 *  Submit PR/commits in each 3-4 days and make required changes.
 
-#### Week 4,5 [ 15 may - 28 may]
+#### Week 4,5 [ 15 May - 28 May]
 
-*  Rewrtie `_tsolve` for `solveset` to solve Transcendental equations using `bivariate.py`.
+*  Rewrite `_tsolve` for `solveset` to solve Transcendental equations using `bivariate.py`.
 *  Write test-cases and fix other types of equations.
 *  Submit PR/commits in each 3-4 days and make required changes.
  
-#### Week 6, 7 [ 29 may - 11 june]
+#### Week 6, 7 [ 29 May - 11 June]
 
-*  Implement non linear equation system solver use substitution, quardic formula methods and old solver methods.
+*  Implement non linear equation system solver use substitution, quadratic formula methods and old solver methods.
 *  Write test-case and fix other types of bugs.
 *  Submit PR/commits in each 3-4 days and make required changes.
 
-#### Week 8,9 [ 12 june - 25 june]
+#### Week 8,9 [ 12 June - 25 June]
 
 *  Simplified general form solution for trigonometric equations.
 *  General solution for hyperbolic Functions.
 *  General solution for inverse trigonometric equation.
 *  Add test-case and submit PR
 
-#### Week 10 & 11 [ 26 june - 9 july]
+#### Week 10 & 11 [ 26 June - 9 July]
 
 *  Implement trigonometric equation solver.
-*  Write test-case and fix internal bugs.
+*  Write test-case and Fix internal bugs.
 *  Implement trigonometric equation system solver, add testcase.
 *  Submit PR/commits in each 3-4 days and make required changes.
 
-#### Week 12, 13, 14 [ 10 july - 31 july]
+#### Week 12, 13, 14 [ 10 July - 31 July]
 
 *  Integer solution from `Solveset` using `diophantine.py` .
-*  Make required changes and add methods to make solution in Sympy sets.
+*  Make required changes and add methods to make solution in `Sympy` sets.
 *  Add test-case and submit PR.
 
 #### Week 15, 16, 17 [ 1 August - 23 August]
@@ -544,7 +545,7 @@ I will have my exams 5 may to 15 May, So in this period I can spend 2 hours only
 How do I fit in?
 -----------------
 
-I have good working experience with sympy and I am familiar with senior developers. I'm well familiar with `solverset` code and I'm well aware of the challenges of this project. I am confident that I have the skills and the experience to complete the project successfully.
+I have good working experience with sympy and I am familiar with senior developers. I'm well familiar with `solveset` code and I'm well aware of the challenges of this project. I am confident that I have the skills and the experience to complete the project successfully.
 
 -------------------------
 #### Any Plans/Commitment (During GSoC)
@@ -556,7 +557,7 @@ I have good working experience with sympy and I am familiar with senior develope
 ------------------------
 #### Future Plans (After GSoC)
 
-* If I stuck some where in implementation, I will complete them after the GSoC on getting the solution.I will continue my contribution and will be active in Sympy community.
+* If I stuck some where in implementation, I will complete them after the GSoC after getting the solution.I will continue my contribution and will be active in `Sympy` community.
 
 --------------------
 ##  Previous discussions
