@@ -12,6 +12,13 @@ trans eq [https://groups.google.com/forum/#!searchin/sympy/PROLOG/sympy/moSEFHop
 
 [http://www.snscourseware.org/files/CW_568a5eb167dd1/NM%20Unit%201%20Introduction.pdf](http://www.snscourseware.org/files/CW_568a5eb167dd1/NM%20Unit%201%20Introduction.pdf)
 
+#### vedic math
+
+http://mathlearners.com/vedic-mathematics/solving-equations/factorization/
+
+https://books.google.co.in/books?id=kH_t4qjYmZIC&pg=PA93&lpg=PA93&dq=transcendental+equation+vedic+maths&source=bl&ots=LJMGowB6UY&sig=d84ISJYV0y2hH4PRioAM_MsaxoA&hl=en&sa=X&ved=0ahUKEwj7yMyx4NTLAhXCUZQKHZCyB1oQ6AEIGzAA#v=onepage&q=transcendental%20equation%20vedic%20maths&f=false
+
+https://books.google.co.in/books?id=5fBZ8mDrUhQC&pg=PA33&lpg=PA33&dq=transcendental+equation+vedic+maths&source=bl&ots=J5dOrxmtoJ&sig=yVf76gxQJQV3LPGbqkCPWcMRHSA&hl=en&sa=X&ved=0ahUKEwj7yMyx4NTLAhXCUZQKHZCyB1oQ6AEIIDAB#v=onepage&q=transcendental%20equation%20vedic%20maths&f=false
 #### diophantine
 
 [http://math.stackexchange.com/questions/20717/how-to-find-solutions-of-linear-diophantine-ax-by-c](http://math.stackexchange.com/questions/20717/how-to-find-solutions-of-linear-diophantine-ax-by-c)
