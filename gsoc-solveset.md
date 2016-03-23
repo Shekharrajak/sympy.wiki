@@ -25,7 +25,7 @@ https://books.google.co.in/books?id=5fBZ8mDrUhQC&pg=PA33&lpg=PA33&dq=transcenden
 https://www.artofproblemsolving.com/wiki/index.php?title=Diophantine_equation
 http://pat-rossi.com/MTH4436/homework/p35.pdf
 http://www.math.ucsb.edu/~agboola/teaching/2005/winter/old-115A/sol2.pdf
-http://math.utoledo.edu/~dwhite1/d_3510/assign6s.pdf
+http://math.utoledo.edu/~dwhite1/d_3510/assign6s.pdf  (good pdf simple solution then sympy)
 http://gauss.math.luc.edu/greicius/Math201/Fall2012/Lectures/linear-diophantine.article.pdf
 http://www.csbsju.edu/Documents/Math/Sunil-CC-2009-B1.pdf
 
